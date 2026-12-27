@@ -47,7 +47,7 @@
     gl_FragColor=vec4(c*q,1.);}`;
   for (const cv of $$('[data-warp]')) {
     const gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }), p = gl && program(gl, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}', WARP);
-    if (!p) { cv.remove(); continue; }
+    if (!p) { cv.replaceWith(Object.assign(document.createElement('div'), { className: 'warp ready flat' })); continue; }
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = n => gl.getUniformLocation(p, n), ut = U('t'), ur = U('r'), um = U('m'), uq = U('q'); let scale = phone ? .55 : .6, last = 0, slow = 0, seen = 0, mx = 0, my = 0, skip = 0;
@@ -129,9 +129,16 @@
     float w=3.4-p.z;gl_Position=vec4(p.xy*asp*2.95/w,0.,1.);
     float big=step(.93,fract(s*77.7));gl_PointSize=px*(1.+big*1.3)*(3.4/w);c=mix(co(a.w),co(b.w),e);al=(.55+.45*sin(t*(1.+s*2.)+s*50.))*(.6+big*.4)*smoothstep(4.6,2.6,w);}`;
   const FS = 'precision mediump float;varying vec3 c;varying float al;void main(){float d=length(gl_PointCoord-.5);float g=smoothstep(.5,.0,d);vec3 o=min(c*al*(g*.55+pow(g,4.)*1.1),1.);gl_FragColor=vec4(o,max(o.r,max(o.g,o.b)));}';
+  // Devices without 3D graphics get the same drawing as a still picture.
+  function still(cv, name) {
+    const g = cv.getContext('2d'); if (!g) { cv.hidden = true; return; } const N = cv.dataset.shared ? 2600 : 4200, d = points(name, N), Y = -.3, X = .26;
+    const paint = () => { const w = cv.width = Math.max(2, cv.clientWidth * 1.5 | 0), h = cv.height = Math.max(2, cv.clientHeight * 1.5 | 0), m = Math.min(w, h) / 2; g.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < N; i++) { const a = d[i * 4], b = d[i * 4 + 1], c = d[i * 4 + 2], x = a * Math.cos(Y) + c * Math.sin(Y), z0 = -a * Math.sin(Y) + c * Math.cos(Y), y = b * Math.cos(X) - z0 * Math.sin(X), z = b * Math.sin(X) + z0 * Math.cos(X), q = 2.95 / (3.4 - z), r = i % 14 ? 1.5 : 2.6; g.fillStyle = `rgba(${PALETTE[d[i * 4 + 3]].map(v => v * 255 | 0)},${.45 + (i * 7 % 10) / 20})`; g.fillRect(w / 2 + x * q * m, h / 2 - y * q * m, r, r); } };
+    paint(); let W = cv.clientWidth; new ResizeObserver(() => { if (cv.clientWidth !== W) { W = cv.clientWidth; paint(); } }).observe(cv);
+  }
   function cloud(cv) {
     const names = cv.dataset.cloud.split(','), mini = cv.classList.contains('mini'), N = mini ? 1300 : phone ? 3200 : 5200;
-    const gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true }), p = gl && program(gl, VS, FS); if (!p) { cv.hidden = true; return; }
+    const gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true }), p = gl && program(gl, VS, FS); if (!p) { if (!gl) still(cv, names[0]); else cv.hidden = true; return; }
     const A = n => gl.getAttribLocation(p, n), U = n => gl.getUniformLocation(p, n), u = Object.fromEntries(['k', 't', 'px', 'v', 'asp'].map(n => [n, U(n)]));
     gl.uniform3fv(U('pal[0]'), new Float32Array(PALETTE.flat())); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0, 0, 0, 0);
     const buf = (name, size, data) => { const b = gl.createBuffer(), l = A(name); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0); return b; };
@@ -150,7 +157,7 @@
   }
   // Service cards: one hidden WebGL canvas draws each visible card in turn and copies it over, which phones handle easily.
   function shared(list) {
-    if (!list.length) return; const N = phone ? 1700 : 2600, src = document.createElement('canvas'), gl = src.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true }), p = gl && program(gl, VS, FS); if (!p) return;
+    if (!list.length) return; const N = phone ? 1700 : 2600, src = document.createElement('canvas'), gl = src.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true }), p = gl && program(gl, VS, FS); if (!p) { list.forEach(cv => still(cv, cv.dataset.shared)); return; }
     const U = n => gl.getUniformLocation(p, n), u = Object.fromEntries(['k', 't', 'px', 'v', 'asp'].map(n => [n, U(n)])), at = Object.fromEntries(['a', 'b', 's'].map(n => [n, gl.getAttribLocation(p, n)])), dpr = Math.min(devicePixelRatio || 1, phone ? 2 : 1.6);
     gl.uniform3fv(U('pal[0]'), new Float32Array(PALETTE.flat())); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0, 0, 0, 0);
     const make = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; }, use = (n, b, size) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(at[n]); gl.vertexAttribPointer(at[n], size, gl.FLOAT, false, 0, 0); };
