@@ -23,7 +23,7 @@ Site: http://localhost:3000. Admin: http://localhost:3000/admin
 | `lib/views.js` | Page templates |
 | `lib/art.js` | Illustrations on the service pages |
 | `lib/pages.js` | Addresses, search tags and the page frame |
-| `public/css/site.css` | Styles |
+| `public/css/site.css` | Styles and the 3D scroll animation |
 | `public/js/fx.js` | Hero warp, particle drawings (also on the service cards) and falling stars (no libraries) |
 | `public/js/site.js` | Menu, theme, sliders and forms |
 | `admin/` | Admin panel |

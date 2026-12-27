@@ -4,6 +4,8 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(max-width: 900px)').matches;
   const $$ = s => [...document.querySelectorAll(s)];
   const mouse = { x: 0, y: 0 }; addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; }, { passive: true });
+  // How far an element is from the middle of the screen: -1 above, 0 centre, 1 below. Drawings turn with it.
+  const from = el => { const r = el.getBoundingClientRect(); return calm ? 0 : Math.max(-1.2, Math.min(1.2, (r.top + r.height / 2 - innerHeight / 2) / (innerHeight * .6))); };
   // One clock for everything on the page. Items off screen are skipped.
   const items = new Set(); let ticking = false;
   const loop = t => { ticking = false; let any = false; if (!document.hidden) for (const i of items) if (i.on) { any = true; i.draw(t / 1000); } if (any && !calm) run(); };
@@ -58,7 +60,7 @@
       if (last && t - last < .12) { seen++; if (t - last > .03) slow++; if (seen > 40) { if (slow > 25 && scale > .25) { scale *= .72; fit(); } seen = slow = 0; } } last = t;
       if (scale < .3 && (skip = !skip)) return;
       mx += (mouse.x - mx) * .04; my += (mouse.y - my) * .04;
-      gl.uniform1f(ut, 12 + t - start); gl.uniform2f(ur, cv.width, cv.height); gl.uniform2f(um, mx, my); gl.uniform1f(uq, dim * Math.min(1, calm ? 1 : (t - start) * 1.4)); gl.drawArrays(gl.TRIANGLES, 0, 3); cv.classList.add('ready');
+      gl.uniform1f(ut, 12 + t - start + (calm ? 0 : scrollY * .0045)); gl.uniform2f(ur, cv.width, cv.height); gl.uniform2f(um, mx, my); gl.uniform1f(uq, dim * Math.min(1, calm ? 1 : (t - start) * 1.4)); gl.drawArrays(gl.TRIANGLES, 0, 3); cv.classList.add('ready');
     } });
   }
 
@@ -150,7 +152,7 @@
     const item = { on: false, draw(t) {
       const dt = Math.min(.2, t - last || .016); last = t; if (k < 1) k = Math.min(1, k + dt / 1.05);
       rx += (mouse.x - rx) * .05; ry += (mouse.y - ry) * .05;
-      gl.uniform1f(u.k, k); gl.uniform1f(u.t, t); gl.uniform2f(u.v, (calm ? -.3 : -.3 + Math.sin(t * .45) * .26) + rx * .7, .3 + Math.cos(t * .37) * .08 + ry * .4); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, N);
+      gl.uniform1f(u.k, k); gl.uniform1f(u.t, t); gl.uniform2f(u.v, (calm ? -.3 : -.3 + Math.sin(t * .45) * .26) + rx * .7 + from(cv) * .6, .3 + Math.cos(t * .37) * .08 + ry * .4); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, N);
     } };
     cv.show = i => { if (i === now || !names[i]) return; now = i; load(ba, to); to = points(names[i], N); load(bb, to); k = calm ? 1 : 0; redraw(); };
     add(cv, item);
@@ -168,7 +170,7 @@
       add(cv, { on: false, draw(t) {
         if (!calm && t - last < .03) return; const dt = Math.min(.2, t - last || .03); last = t; shape ||= make(points(cv.dataset.shared, N)); if (k < 1) k = Math.min(1, k + dt / 1.3); near += ((hot ? 1 : 0) - near) * .12;
         const s = Math.min(w, h); gl.viewport(0, src.height - h, w, h); gl.clear(gl.COLOR_BUFFER_BIT); use('a', dust, 4); use('b', shape, 4);
-        gl.uniform1f(u.k, k); gl.uniform1f(u.t, t); gl.uniform1f(u.px, Math.max(phone ? 2.5 : 2.3, s / dpr / 105) * dpr); gl.uniform2f(u.asp, s / w * (1 + near * .1), s / h * (1 + near * .1)); gl.uniform2f(u.v, -.3 + (calm ? 0 : Math.sin(t * .5 + i * 1.3) * .3) + near * .35, .26 + (calm ? 0 : Math.cos(t * .4 + i) * .08));
+        gl.uniform1f(u.k, k); gl.uniform1f(u.t, t); gl.uniform1f(u.px, Math.max(phone ? 2.5 : 2.3, s / dpr / 105) * dpr); gl.uniform2f(u.asp, s / w * (1 + near * .1), s / h * (1 + near * .1)); gl.uniform2f(u.v, -.3 + (calm ? 0 : Math.sin(t * .5 + i * 1.3) * .3) + near * .35 + from(cv) * .72, .26 + (calm ? 0 : Math.cos(t * .4 + i) * .08));
         gl.drawArrays(gl.POINTS, 0, N); g.clearRect(0, 0, w, h); g.drawImage(src, 0, 0, w, h, 0, 0, w, h);
       } }); });
   }
@@ -179,8 +181,8 @@
   const sky = document.querySelector('.sky');
   if (sky) {
     const g = sky.getContext('2d'), stars = Array.from({ length: phone ? 46 : 90 }, () => ({ x: Math.random(), y: Math.random(), v: .01 + Math.random() ** 3 * .09, l: Math.random(), c: ['255,255,255', '120,200,255', '90,130,255', '160,140,255'][Math.random() * 4 | 0] }));
-    let W, H, last = 0; const fit = () => { W = sky.width = innerWidth; H = sky.height = innerHeight; paint(0); };
-    const paint = dt => { g.clearRect(0, 0, W, H); for (const s of stars) { s.y += s.v * dt; s.x -= s.v * dt * .22; if (s.y > 1.06) { s.y = -.05; s.x = Math.random() * 1.2; } const x = s.x * W, y = s.y * H, n = s.v * 420, a = .25 + s.l * .55; if (n > 9) { const q = g.createLinearGradient(x, y, x + n * .22, y - n); q.addColorStop(0, `rgba(${s.c},${a})`); q.addColorStop(1, `rgba(${s.c},0)`); g.strokeStyle = q; g.lineWidth = 1.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + n * .22, y - n); g.stroke(); } g.fillStyle = `rgba(${s.c},${a})`; g.beginPath(); g.arc(x, y, .7 + s.l, 0, 7); g.fill(); } };
+    let W, H, last = 0, sy = scrollY; const fit = () => { W = sky.width = innerWidth; H = sky.height = innerHeight; paint(0); };
+    const paint = dt => { const moved = (scrollY - sy) / H; sy = scrollY; g.clearRect(0, 0, W, H); for (const s of stars) { s.y += s.v * dt - moved * (.12 + s.v * 5); if (s.y < -.08) s.y += 1.12; s.x -= s.v * dt * .22; if (s.y > 1.06) { s.y = -.05; s.x = Math.random() * 1.2; } const x = s.x * W, y = s.y * H, n = s.v * 420, a = .25 + s.l * .55; if (n > 9) { const q = g.createLinearGradient(x, y, x + n * .22, y - n); q.addColorStop(0, `rgba(${s.c},${a})`); q.addColorStop(1, `rgba(${s.c},0)`); g.strokeStyle = q; g.lineWidth = 1.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + n * .22, y - n); g.stroke(); } g.fillStyle = `rgba(${s.c},${a})`; g.beginPath(); g.arc(x, y, .7 + s.l, 0, 7); g.fill(); } };
     addEventListener('resize', fit); fit();
     if (!calm) { const item = { on: false, draw(t) { if (t - last > .03) { paint(Math.min(.06, t - last)); last = t; } } }; items.add(item);
       const open = new Set(), see = new IntersectionObserver(l => { for (const e of l) e.isIntersecting ? open.add(e.target) : open.delete(e.target); item.on = open.size > 0; run(); }); $$('.clear,.marquee').forEach(x => see.observe(x)); }

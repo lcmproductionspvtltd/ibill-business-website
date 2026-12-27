@@ -12,10 +12,13 @@
   const top = $('.top'), totop = $('.totop'), blocks = $$('main > section, .foot'); let queued = false, lastY = 0;
   const isLight = x => x.matches('.paper') || root.dataset.theme === 'light' && !x.matches('.space,.blue');
   function frame() {
-    queued = false; const y = scrollY, max = root.scrollHeight - innerHeight, here = blocks.findLast(b => b.getBoundingClientRect().top <= 44);
+    queued = false; sink(); const y = scrollY, max = root.scrollHeight - innerHeight, here = blocks.findLast(b => b.getBoundingClientRect().top <= 44);
     top.classList.toggle('lt', !!here && isLight(here)); top.classList.toggle('bl', !!here?.matches('.blue')); top.classList.toggle('stuck', y > 20); if (Math.abs(y - lastY) > 6) { top.classList.toggle('up', y > lastY && y > 500 && !wide.matches && !body.classList.contains('open')); body.classList.toggle('down', y > lastY && y < max - 40); lastY = y; }
     totop.style.setProperty('--p', max > 0 ? y / max : 0); totop.classList.toggle('on', y > innerHeight * .8);
   }
+  // Project cards: the one being covered sinks back into the page.
+  const works = $$('.work').map(w => [w, w.nextElementSibling]);
+  function sink() { if (calm) return; for (const [w, next] of works) { if (!next) continue; const a = w.getBoundingClientRect(); if (a.bottom < 0 || a.top > innerHeight) continue; const k = clamp(1 - (next.getBoundingClientRect().top - a.top) / (w.offsetHeight + 24), 0, 1); w.style.transform = k > .01 ? `perspective(1300px) translateZ(${-90 * k}px) rotateX(${-7 * k}deg)` : ''; w.style.filter = k > .01 ? `brightness(${1 - .35 * k})` : ''; } }
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
 
   /* a soft light follows the pointer across the cards */
