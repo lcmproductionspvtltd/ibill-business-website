@@ -55,7 +55,7 @@
     fit(); new ResizeObserver(() => { fit(); redraw(); }).observe(cv);
     const start = performance.now() / 1000, dim = cv.closest('.phero') ? .8 : 1;
     add(cv, { on: false, draw(t) {
-      if (last && t - last < .2) { seen++; if (t - last > .03) slow++; if (seen > 40) { if (slow > 25 && scale > .25) { scale *= .72; fit(); } seen = slow = 0; } } last = t;
+      if (last && t - last < .12) { seen++; if (t - last > .03) slow++; if (seen > 40) { if (slow > 25 && scale > .25) { scale *= .72; fit(); } seen = slow = 0; } } last = t;
       if (scale < .3 && (skip = !skip)) return;
       mx += (mouse.x - mx) * .04; my += (mouse.y - my) * .04;
       gl.uniform1f(ut, 12 + t - start); gl.uniform2f(ur, cv.width, cv.height); gl.uniform2f(um, mx, my); gl.uniform1f(uq, dim * Math.min(1, calm ? 1 : (t - start) * 1.4)); gl.drawArrays(gl.TRIANGLES, 0, 3); cv.classList.add('ready');
@@ -128,7 +128,7 @@
     float y=v.x,x=v.y;p=vec3(p.x*cos(y)+p.z*sin(y),p.y,-p.x*sin(y)+p.z*cos(y));p=vec3(p.x,p.y*cos(x)-p.z*sin(x),p.y*sin(x)+p.z*cos(x));
     float w=3.4-p.z;gl_Position=vec4(p.xy*asp*2.95/w,0.,1.);
     float big=step(.93,fract(s*77.7));gl_PointSize=px*(1.+big*1.3)*(3.4/w);c=mix(co(a.w),co(b.w),e);al=(.55+.45*sin(t*(1.+s*2.)+s*50.))*(.6+big*.4)*smoothstep(4.6,2.6,w);}`;
-  const FS = 'precision mediump float;varying vec3 c;varying float al;void main(){float d=length(gl_PointCoord-.5);float g=smoothstep(.5,.0,d);gl_FragColor=vec4(c*al*(g*.55+pow(g,4.)*1.1),0.);}';
+  const FS = 'precision mediump float;varying vec3 c;varying float al;void main(){float d=length(gl_PointCoord-.5);float g=smoothstep(.5,.0,d);vec3 o=min(c*al*(g*.55+pow(g,4.)*1.1),1.);gl_FragColor=vec4(o,max(o.r,max(o.g,o.b)));}';
   function cloud(cv) {
     const names = cv.dataset.cloud.split(','), mini = cv.classList.contains('mini'), N = mini ? 1300 : phone ? 3200 : 5200;
     const gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true }), p = gl && program(gl, VS, FS); if (!p) { cv.hidden = true; return; }
@@ -141,7 +141,7 @@
     fit(); new ResizeObserver(() => { fit(); redraw(); }).observe(cv);
     const load = (b, d) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.DYNAMIC_DRAW); };
     const item = { on: false, draw(t) {
-      const dt = Math.min(.05, t - last || .016); last = t; if (k < 1) k = Math.min(1, k + dt / 1.05);
+      const dt = Math.min(.2, t - last || .016); last = t; if (k < 1) k = Math.min(1, k + dt / 1.05);
       rx += (mouse.x - rx) * .05; ry += (mouse.y - ry) * .05;
       gl.uniform1f(u.k, k); gl.uniform1f(u.t, t); gl.uniform2f(u.v, (calm ? -.3 : -.3 + Math.sin(t * .45) * .26) + rx * .7, .3 + Math.cos(t * .37) * .08 + ry * .4); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, N);
     } };
