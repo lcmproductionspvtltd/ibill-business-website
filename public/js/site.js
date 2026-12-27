@@ -1,8 +1,7 @@
-// Page behaviour: menu, theme, reveals, services scene, sliders and forms.
+// Page behaviour: menu, theme, reveals, sliders and forms.
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement, body = document.body, say = JSON.parse(body.dataset.t || '{}');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wide = matchMedia('(min-width: 901px)'), rtl = root.dir === 'rtl', clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const pad = n => String(n).padStart(2, '0');
 
   /* reveal on scroll, and numbers that count up */
   const io = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); $$('[data-count]', e.target).forEach(count); } }, { rootMargin: '0px 0px -8% 0px' });
@@ -12,28 +11,15 @@
   /* header: matches the section behind it, and hides on the way down on phones */
   const top = $('.top'), totop = $('.totop'), blocks = $$('main > section, .foot'); let queued = false, lastY = 0;
   const isLight = x => x.matches('.paper') || root.dataset.theme === 'light' && !x.matches('.space,.blue');
-  const services = $('[data-svc]'); let active = 0;
   function frame() {
     queued = false; const y = scrollY, max = root.scrollHeight - innerHeight, here = blocks.findLast(b => b.getBoundingClientRect().top <= 44);
     top.classList.toggle('lt', !!here && isLight(here)); top.classList.toggle('bl', !!here?.matches('.blue')); top.classList.toggle('stuck', y > 20); if (Math.abs(y - lastY) > 6) { top.classList.toggle('up', y > lastY && y > 500 && !wide.matches && !body.classList.contains('open')); body.classList.toggle('down', y > lastY && y < max - 40); lastY = y; }
     totop.style.setProperty('--p', max > 0 ? y / max : 0); totop.classList.toggle('on', y > innerHeight * .8);
-    if (services && wide.matches) { const r = services.getBoundingClientRect(), n = cards.length, k = clamp(-r.top / (r.height - innerHeight), 0, .9999) * n; body.classList.toggle('insvc', r.top < innerHeight * .3 && r.bottom > innerHeight * .7); if (r.top < innerHeight && r.bottom > 0) { activate(k | 0); rail[active]?.style.setProperty('--f', k % 1); } }
   }
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
 
-  /* services: one drawing that changes with the scroll (computer) or the swipe (phone) */
-  const cards = services ? $$('.sv', services) : [], rail = services ? $$('.rail li', services) : [], groups = services ? $$('.svcgroups button', services) : [], art = services && $('.cloud', services), deck = services && $('[data-deck]', services);
-  function activate(i) {
-    if (i === active) return; active = i; cards.forEach((c, j) => { c.classList.toggle('on', j === i); c.classList.toggle('past', j < i); }); rail.forEach((c, j) => { c.classList.toggle('on', j === i); c.classList.toggle('done', j < i); });
-    const g = +cards[i].dataset.g; groups.forEach((b, j) => b.classList.toggle('on', j === g)); $('[data-now]', services).textContent = pad(i + 1); art.show?.(i);
-  }
-  if (services) {
-    services.addEventListener('click', e => { const b = e.target.closest('[data-goto]'); if (!b) return; const i = +b.dataset.goto;
-      if (wide.matches) { const r = services.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (i + .5) / cards.length, behavior: 'instant' }); }
-      else deck.scrollTo({ left: cards[i].offsetLeft - deck.offsetLeft - parseFloat(getComputedStyle(deck).scrollPaddingLeft || 0), behavior: calm ? 'instant' : 'smooth' }); });
-    deck.addEventListener('scroll', () => { if (wide.matches) return; const mid = deck.getBoundingClientRect().left + deck.clientWidth / 2; let best = 0, near = 1e9; cards.forEach((c, i) => { const r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < near) { near = d; best = i; } }); activate(best); }, { passive: true });
-    addEventListener('clouds', () => { if (active) art.show?.(active); });
-  }
+  /* a soft light follows the pointer across the cards */
+  if (matchMedia('(hover:hover)').matches) document.addEventListener('pointermove', e => { const t = e.target.closest?.('.tile'); if (!t) return; const r = t.getBoundingClientRect(); t.style.setProperty('--x', e.clientX - r.left + 'px'); t.style.setProperty('--y', e.clientY - r.top + 'px'); }, { passive: true });
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); frame();
 
   /* theme */
