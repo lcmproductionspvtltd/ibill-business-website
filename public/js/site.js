@@ -31,8 +31,12 @@
 
   /* phone menu */
   const menu = $('.menu'), panel = $('#menu');
-  const toggle = on => { panel.hidden = !on; body.classList.toggle('open', on); menu.setAttribute('aria-expanded', on); menu.setAttribute('aria-label', on ? say.close : say.open); if (on) $('a', panel).focus({ preventScroll: true }); };
+  const toggle = on => { panel.hidden = !on; body.classList.toggle('open', on); [$('main'), $('.foot')].forEach(x => { x.inert = on; }); menu.setAttribute('aria-expanded', on); menu.setAttribute('aria-label', on ? say.close : say.open); if (on) $('a', panel).focus({ preventScroll: true }); };
   menu.addEventListener('click', () => toggle(panel.hidden)); panel.addEventListener('click', e => { if (e.target.closest('a')) toggle(false); });
+  addEventListener('resize', () => { if (!panel.hidden && !menu.offsetParent) toggle(false); });
+  /* footer: link groups fold on phones and stay open on larger screens. The call button steps aside there. */
+  const small = matchMedia('(max-width: 640px)'), folds = $$('.fcol'), fold = () => folds.forEach((d, i) => { d.open = !small.matches || !i; $('summary', d).tabIndex = small.matches ? 0 : -1; }); fold(); small.addEventListener('change', fold);
+  new IntersectionObserver(l => body.classList.toggle('atfoot', l[0].isIntersecting), { rootMargin: '0px 0px -30% 0px' }).observe($('.foot'));
   const call = $('.call'); addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!panel.hidden) { toggle(false); menu.focus(); } call.open = false; }); document.addEventListener('click', e => { if (call.open && !call.contains(e.target)) call.open = false; });
 
   /* testimonials: buttons or swipe */
