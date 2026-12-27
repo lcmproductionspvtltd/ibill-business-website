@@ -148,8 +148,25 @@
     cv.show = i => { if (i === now || !names[i]) return; now = i; load(ba, to); to = points(names[i], N); load(bb, to); k = calm ? 1 : 0; redraw(); };
     add(cv, item);
   }
+  // Service cards: one hidden WebGL canvas draws each visible card in turn and copies it over, which phones handle easily.
+  function shared(list) {
+    if (!list.length) return; const N = phone ? 1700 : 2600, src = document.createElement('canvas'), gl = src.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true }), p = gl && program(gl, VS, FS); if (!p) return;
+    const U = n => gl.getUniformLocation(p, n), u = Object.fromEntries(['k', 't', 'px', 'v', 'asp'].map(n => [n, U(n)])), at = Object.fromEntries(['a', 'b', 's'].map(n => [n, gl.getAttribLocation(p, n)])), dpr = Math.min(devicePixelRatio || 1, phone ? 2 : 1.6);
+    gl.uniform3fv(U('pal[0]'), new Float32Array(PALETTE.flat())); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0, 0, 0, 0);
+    const make = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; }, use = (n, b, size) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(at[n]); gl.vertexAttribPointer(at[n], size, gl.FLOAT, false, 0, 0); };
+    const dust = make(new Float32Array(N * 4).map((x, i) => i % 4 === 3 ? 2 : (Math.random() - .5) * 3.4)); use('s', make(new Float32Array(N).map(() => Math.random())), 1);
+    list.forEach((cv, i) => { const g = cv.getContext('2d'), tile = cv.closest('.tile'); let shape, w = 0, h = 0, k = calm ? 1 : 0, last = 0, near = 0, hot = false;
+      const fit = () => { w = cv.width = Math.max(2, Math.round(cv.clientWidth * dpr)); h = cv.height = Math.max(2, Math.round(cv.clientHeight * dpr)); if (src.width < w) src.width = w; if (src.height < h) src.height = h; }; fit(); new ResizeObserver(() => { fit(); redraw(); }).observe(cv);
+      tile.addEventListener('pointerenter', () => { hot = true; }); tile.addEventListener('pointerleave', () => { hot = false; });
+      add(cv, { on: false, draw(t) {
+        if (!calm && t - last < .03) return; const dt = Math.min(.2, t - last || .03); last = t; shape ||= make(points(cv.dataset.shared, N)); if (k < 1) k = Math.min(1, k + dt / 1.3); near += ((hot ? 1 : 0) - near) * .12;
+        const s = Math.min(w, h); gl.viewport(0, src.height - h, w, h); gl.clear(gl.COLOR_BUFFER_BIT); use('a', dust, 4); use('b', shape, 4);
+        gl.uniform1f(u.k, k); gl.uniform1f(u.t, t); gl.uniform1f(u.px, Math.max(phone ? 2.5 : 2.3, s / dpr / 105) * dpr); gl.uniform2f(u.asp, s / w * (1 + near * .1), s / h * (1 + near * .1)); gl.uniform2f(u.v, -.3 + (calm ? 0 : Math.sin(t * .5 + i * 1.3) * .3) + near * .35, .26 + (calm ? 0 : Math.cos(t * .4 + i) * .08));
+        gl.drawArrays(gl.POINTS, 0, N); g.clearRect(0, 0, w, h); g.drawImage(src, 0, 0, w, h, 0, 0, w, h);
+      } }); });
+  }
   // Letters on the drawings use the site font, so they wait for it, but never for long.
-  Promise.race([document.fonts?.load('600 30px "Inter Tight"'), new Promise(r => setTimeout(r, 1200))]).catch(() => {}).then(() => { $$('[data-cloud]').forEach(cloud); dispatchEvent(new Event('clouds')); });
+  Promise.race([document.fonts?.load('600 30px "Inter Tight"'), new Promise(r => setTimeout(r, 1200))]).catch(() => {}).then(() => { $$('[data-cloud]').forEach(cloud); shared($$('[data-shared]')); dispatchEvent(new Event('clouds')); });
 
   /* ---------- falling stars behind the open dark sections ---------- */
   const sky = document.querySelector('.sky');
