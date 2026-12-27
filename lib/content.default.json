@@ -1,0 +1,1059 @@
+{
+  "company": {
+    "name": "IBILL Software & Consultancy FZ-LLC",
+    "shortName": "IBILL",
+    "descriptor": "Software & Consultancy",
+    "arabicName": "آي بيل للبرمجيات والاستشارات ش.ذ.م.م",
+    "tagline": "Smart Finance. Smart Technology. Smarter Business.",
+    "since": "2011",
+    "logo": "/images/logo-white.webp",
+    "logoColour": "/images/logo-colour.webp",
+    "logoMark": "/images/logo-mark-small.webp",
+    "email": "info@ibill.ae",
+    "websites": [
+      "www.ibill.ae",
+      "www.ibillconsultancy.com"
+    ],
+    "social": [
+      {
+        "label": "Facebook",
+        "url": "https://www.facebook.com/ibillsoftware/"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/i_bill_software/"
+      },
+      {
+        "label": "LinkedIn",
+        "url": ""
+      }
+    ]
+  },
+  "home": {
+    "eyebrow": "Accounting and technology consultancy",
+    "title": "Where Finance Meets Innovation",
+    "intro": "IBILL brings professional accounting services and advanced IT solutions together in one firm, for businesses across India and the GCC region.",
+    "primaryButton": "Let's Talk",
+    "secondaryButton": "View Our Work",
+    "practiceTitle": "One consultancy for your accounts and your technology",
+    "practiceText": "Five accounting services and four software services, from one multi-disciplinary firm established in 2011.",
+    "aboutTitle": "Smart Finance. Smart Technology. Smarter Business",
+    "aboutText": "We combine deep financial expertise with modern technology to deliver solutions that are practical, compliant, and growth-oriented. Our approach ensures that businesses not only manage their finances effectively but also leverage technology to streamline operations.",
+    "productsText": "SaaS and enterprise applications that combine intelligent automation with real-time insights.",
+    "wallTitle": "Finance and technology under one roof since",
+    "faqTitle": "Ask us anything",
+    "faqText": "Quick answers about what we do and where we work. If yours is not here, we are a call away.",
+    "closingTitle": "Let's Build Smarter",
+    "closingText": "Talk to our team in Ras Al Khaimah or Kerala about your accounts, your software, or both.",
+    "closingButton": "Get Started",
+    "amcTitle": "Support that lasts all year",
+    "blogTitle": "From our blog",
+    "blogText": "Practical notes on accounting, tax and business software.",
+    "marqueeOne": "Accounting, UAE VAT, Corporate Tax, Indian GST, Audits, Advisory",
+    "marqueeTwo": "Custom ERP, Mobile Apps, Websites, E-commerce, Billing Software"
+  },
+  "markets": {
+    "title": "At home in India and the UAE",
+    "text": "Two tax systems, two headquarters, one consultancy that knows both.",
+    "columns": [
+      {
+        "country": "India",
+        "flag": "in",
+        "base": "Wandoor, Malappuram, Kerala",
+        "items": [
+          "GST filing",
+          "Income tax returns",
+          "Regulatory compliance for Indian businesses"
+        ],
+        "link": "/services/indian-gst-income-tax"
+      },
+      {
+        "country": "United Arab Emirates",
+        "flag": "ae",
+        "base": "Al Hulaila Industrial Zone, Ras Al Khaimah",
+        "items": [
+          "VAT registration and filing",
+          "Corporate tax registration and filing",
+          "Compliance support aligned with UAE regulations"
+        ],
+        "link": "/services/uae-vat-corporate-tax"
+      }
+    ],
+    "sharedTitle": "In both countries",
+    "shared": [
+      "Bookkeeping",
+      "Internal and statutory audits",
+      "Business advisory",
+      "Bank loan project reports",
+      "Custom ERP",
+      "Mobile apps",
+      "Websites and e-commerce",
+      "Billing software"
+    ]
+  },
+  "about": {
+    "title": "Finance expertise, built into technology",
+    "intro": "IBILL Software and Consultancy is a multi-disciplinary firm established in 2011, specializing in the integration of professional accounting services and advanced IT solutions.",
+    "paragraphs": [
+      "With headquarters in Kerala, India, and Ras Al Khaimah, UAE, IBILL serves a diverse client base across India and the GCC region.",
+      "We combine deep financial expertise with modern technology to deliver solutions that are practical, compliant, and growth-oriented. Our approach ensures that businesses not only manage their finances effectively but also leverage technology to streamline operations."
+    ],
+    "image": "/images/about-team.webp",
+    "missionTitle": "Mission",
+    "mission": "To become a globally trusted partner in financial and technological transformation, delivering innovative, compliant, and scalable solutions that redefine how businesses operate and grow in a digital-first world.",
+    "visionTitle": "Vision",
+    "vision": "To bridge the gap between finance and technology by providing integrated services that enhance efficiency, ensure compliance, and drive sustainable growth for businesses across diverse industries.",
+    "valuesTitle": "Core Values",
+    "values": [
+      {
+        "title": "Integrity",
+        "text": "We maintain honesty, transparency, and strong ethical standards in every business interaction."
+      },
+      {
+        "title": "Innovation",
+        "text": "We create smart, future-ready solutions by leveraging modern technologies and creative thinking."
+      },
+      {
+        "title": "Accuracy",
+        "text": "We ensure precise financial management with full compliance across all regulatory requirements."
+      },
+      {
+        "title": "Excellence",
+        "text": "We deliver high-quality services with professionalism, efficiency, and consistent attention to detail."
+      }
+    ]
+  },
+  "why": {
+    "title": "Why IBILL?",
+    "intro": "IBILL stands out by offering a hybrid expertise model.",
+    "text": "Unlike traditional firms that focus solely on either finance or IT, IBILL understands the underlying accounting logic required to build truly effective business software. This ensures that every digital solution provided is financially sound, compliant, and optimized for real-world business scenarios.",
+    "image": "/images/why-meeting.webp",
+    "featuresTitle": "Key Features & Advantages",
+    "features": [
+      "Integrated Finance + Technology Expertise",
+      "Customized Business Solutions",
+      "Regulatory Compliance (India & UAE)",
+      "Scalable and Secure Systems",
+      "User-Friendly Interfaces",
+      "Real-Time Reporting & Insights",
+      "Dedicated Support & Consultation"
+    ],
+    "benefitsTitle": "What you can do with our software",
+    "benefits": [
+      "Track employee productivity",
+      "Monitor daily operations",
+      "Generate detailed revenue reports",
+      "Easy-to-use admin dashboard",
+      "Mobile accessibility for seamless control"
+    ]
+  },
+  "services": {
+    "title": "Accounts and software under one roof",
+    "intro": "Professional accounting services and advanced IT solutions for businesses in India, the UAE and the wider GCC region.",
+    "groups": [
+      {
+        "id": "accounting",
+        "title": "Accounting & Financial Consultancy",
+        "items": [
+          {
+            "id": "bookkeeping",
+            "title": "Bookkeeping & Financial Reporting",
+            "text": "Accurate recording, classification, and reporting of financial transactions for better decision-making and business transparency.",
+            "image": "/images/services/bookkeeping.webp",
+            "overview": "Good decisions need numbers you can trust. We record and classify your transactions, reconcile them, and turn them into reports that show where the business stands.",
+            "includes": [
+              "Day-to-day transaction recording",
+              "Ledger and chart of accounts upkeep",
+              "Bank and supplier reconciliation",
+              "Receivables and payables tracking",
+              "Monthly profit and loss, and balance sheet",
+              "Management reports for owners and lenders"
+            ],
+            "seoTitle": "",
+            "seoDescription": ""
+          },
+          {
+            "id": "audits",
+            "title": "Internal & Statutory Audits",
+            "text": "Comprehensive audits ensuring internal control effectiveness and compliance with applicable financial regulations and standards.",
+            "image": "/images/services/audits.webp",
+            "overview": "An audit should tell you more than whether the figures add up. We test your controls and records against the regulations and standards that apply, and explain what to improve.",
+            "includes": [
+              "Internal control review",
+              "Risk and process checks",
+              "Statutory audit support",
+              "Transaction and document testing",
+              "Compliance gap review",
+              "Clear findings with practical actions"
+            ],
+            "seoTitle": "",
+            "seoDescription": ""
+          },
+          {
+            "id": "uae-vat-corporate-tax",
+            "title": "UAE VAT & Corporate Tax Services",
+            "text": "End-to-end VAT and corporate tax registration, filing, and compliance support aligned with UAE regulations.",
+            "image": "/images/services/uae-vat-corporate-tax.webp",
+            "overview": "From registration to filing, we look after your UAE VAT and corporate tax obligations so that your records and returns stay in line with UAE regulations.",
+            "includes": [
+              "VAT registration",
+              "VAT return preparation and filing",
+              "Corporate tax registration",
+              "Corporate tax return preparation and filing",
+              "Tax-ready record keeping",
+              "Ongoing compliance support"
+            ],
+            "seoTitle": "",
+            "seoDescription": ""
+          },
+          {
+            "id": "indian-gst-income-tax",
+            "title": "Indian GST & Income Tax Compliance",
+            "text": "Complete GST filing, income tax returns, and regulatory compliance services tailored for Indian businesses.",
+            "image": "/images/services/indian-gst-income-tax.webp",
+            "overview": "Indian businesses work with several filings through the year. We prepare and file them from properly kept books, and keep your compliance calendar on track.",
+            "includes": [
+              "GST registration support",
+              "GST return filing",
+              "Input credit reconciliation",
+              "Income tax return filing",
+              "Tax computation from your books",
+              "Regulatory compliance support"
+            ],
+            "seoTitle": "",
+            "seoDescription": ""
+          },
+          {
+            "id": "business-advisory",
+            "title": "Business Advisory & Project Reports",
+            "text": "Professional guidance, feasibility reports, and documentation support for business setup, expansion, and bank loan approvals.",
+            "image": "/images/services/business-advisory.webp",
+            "overview": "Starting, expanding or applying for finance all call for a clear plan on paper. We help you test the idea and prepare the documents that banks and partners ask for.",
+            "includes": [
+              "Business setup guidance",
+              "Feasibility reports",
+              "Project reports for bank loans",
+              "Financial projections",
+              "Expansion planning",
+              "Supporting documentation"
+            ],
+            "seoTitle": "",
+            "seoDescription": ""
+          }
+        ]
+      },
+      {
+        "id": "software",
+        "title": "Software & IT Solutions",
+        "items": [
+          {
+            "id": "custom-erp",
+            "title": "Custom ERP & Business Automation",
+            "text": "Tailor-made ERP systems designed to automate operations, improve efficiency, and streamline business workflows.",
+            "image": "/images/services/custom-erp.webp",
+            "overview": "Off-the-shelf systems make you work their way. We design ERP systems around your own workflow, with the accounting logic built in from the start.",
+            "includes": [
+              "Workflow study and system design",
+              "Sales, purchase and inventory modules",
+              "Accounting and reporting built in",
+              "Approvals and task automation",
+              "User roles and permissions",
+              "Training and support"
+            ],
+            "seoTitle": "",
+            "seoDescription": ""
+          },
+          {
+            "id": "mobile-apps",
+            "title": "Mobile App Development (iOS & Android)",
+            "text": "High-performance mobile applications for iOS and Android, ensuring seamless user experience and functionality.",
+            "image": "/images/services/mobile-apps.webp",
+            "overview": "We build iOS and Android apps for your customers, your field staff or your office, connected to the systems you already run.",
+            "includes": [
+              "iOS and Android apps",
+              "App design and prototyping",
+              "Admin dashboards",
+              "Connection to your existing systems",
+              "App store publishing",
+              "Updates and support"
+            ],
+            "seoTitle": "",
+            "seoDescription": ""
+          },
+          {
+            "id": "websites-ecommerce",
+            "title": "Website & E-commerce Development",
+            "text": "Modern, responsive websites and scalable e-commerce platforms designed to enhance digital presence and sales.",
+            "image": "/images/services/websites-ecommerce.webp",
+            "overview": "Your website is often the first meeting with a customer. We build fast, responsive sites and online stores that are easy to manage yourself.",
+            "includes": [
+              "Company websites",
+              "Online stores",
+              "Mobile-first design",
+              "Easy content management",
+              "Payment and delivery integration",
+              "Hosting and maintenance"
+            ],
+            "seoTitle": "",
+            "seoDescription": ""
+          },
+          {
+            "id": "billing-software",
+            "title": "Billing & Invoicing Software",
+            "text": "Smart billing solutions to simplify transactions, manage invoices efficiently, and improve financial tracking.",
+            "image": "/images/services/billing-software.webp",
+            "overview": "Billing software is where our two practices meet: designed by developers, checked by accountants. Raise invoices faster and always know what is outstanding.",
+            "includes": [
+              "Invoices and quotations",
+              "Tax-ready invoice formats",
+              "Payment and balance tracking",
+              "Customer and item records",
+              "Sales and collection reports",
+              "Set up for your business"
+            ],
+            "seoTitle": "",
+            "seoDescription": ""
+          }
+        ]
+      }
+    ],
+    "includesTitle": "What we cover",
+    "process": {
+      "title": "How we work",
+      "steps": [
+        {
+          "title": "Consultation",
+          "text": "We look at how your business runs today and where it can improve."
+        },
+        {
+          "title": "The right package",
+          "text": "We agree a scope that fits your needs, with clear pricing."
+        },
+        {
+          "title": "Delivery and support",
+          "text": "We do the work, keep you informed, and stay available afterwards."
+        }
+      ]
+    }
+  },
+  "products": {
+    "title": "Our Products & Solutions",
+    "intro": "IBILL delivers cutting-edge SaaS and enterprise applications tailored for modern business needs. Our solutions combine intelligent automation with real-time insights, empowering organizations across industries to optimize performance, enhance efficiency, and make smarter decisions.",
+    "items": [
+      {
+        "id": "salon-assist",
+        "name": "Salon Assist",
+        "image": "/images/products/salon-assist.webp",
+        "text": "Complete salon system managing appointments, clients, staff productivity, and daily operations.",
+        "overview": "Salon Assist brings the front desk, the stylists and the owner onto one system, so bookings, clients and staff performance are always up to date.",
+        "features": [
+          "Appointments",
+          "Client records",
+          "Staff productivity",
+          "Daily operations",
+          "Revenue reports",
+          "Mobile access"
+        ],
+        "seoTitle": "",
+        "seoDescription": ""
+      },
+      {
+        "id": "cheques-payment-dashboard",
+        "name": "Cheques Payment Dashboard",
+        "image": "/images/products/cheques.webp",
+        "text": "Centralized system tracking post-dated cheques across banks for better liquidity control.",
+        "overview": "Post-dated cheques are easy to lose track of when they sit with different banks. This dashboard shows what is due, when, and from which account.",
+        "features": [
+          "Post-dated cheques in one place",
+          "Several banks together",
+          "Due date tracking",
+          "Cash flow view",
+          "Payment status",
+          "Reports"
+        ],
+        "seoTitle": "",
+        "seoDescription": ""
+      },
+      {
+        "id": "office-management",
+        "name": "Office Management Application",
+        "image": "/images/products/office.webp",
+        "text": "Smart task system with auto-assignment and real-time progress tracking dashboards.",
+        "overview": "Tasks reach the right person automatically, and managers can see progress without chasing for updates.",
+        "features": [
+          "Automatic task assignment",
+          "Real-time progress",
+          "Team dashboards",
+          "Deadlines and priorities",
+          "Activity history",
+          "Reports"
+        ],
+        "seoTitle": "",
+        "seoDescription": ""
+      },
+      {
+        "id": "hr-management",
+        "name": "HR Management Application",
+        "image": "/images/products/hr.webp",
+        "text": "Comprehensive HR SaaS managing employee lifecycle, payroll, attendance, and compliance.",
+        "overview": "From the first contract to the final settlement, HR and payroll work from the same employee record.",
+        "features": [
+          "Employee lifecycle",
+          "Payroll",
+          "Attendance",
+          "Leave",
+          "Compliance records",
+          "HR reports"
+        ],
+        "seoTitle": "",
+        "seoDescription": ""
+      },
+      {
+        "id": "ibill-telecom",
+        "name": "IBILL Telecom App",
+        "image": "/images/products/telecom.webp",
+        "text": "Dedicated telecom solution managing distributor inventory, sales, and field operations efficiently.",
+        "overview": "Distributors, sales teams and field staff share the same stock and sales figures, wherever they are working.",
+        "features": [
+          "Distributor inventory",
+          "Sales tracking",
+          "Field operations",
+          "Stock movement",
+          "Team performance",
+          "Reports"
+        ],
+        "seoTitle": "",
+        "seoDescription": ""
+      },
+      {
+        "id": "pollmaster",
+        "name": "PollMaster",
+        "image": "/images/products/pollmaster.webp",
+        "text": "Advanced election platform enabling survey management, voter analysis, and data-driven campaign insights.",
+        "overview": "PollMaster turns surveys and field work into clear insight that a campaign team can act on.",
+        "features": [
+          "Survey management",
+          "Voter analysis",
+          "Campaign insights",
+          "Field data collection",
+          "Live dashboards",
+          "Reports"
+        ],
+        "seoTitle": "",
+        "seoDescription": ""
+      }
+    ],
+    "featuresTitle": "What it does"
+  },
+  "faq": [
+    {
+      "question": "What does IBILL do?",
+      "answer": "We provide accounting and financial consultancy alongside software and IT solutions: bookkeeping, audits, tax compliance and advisory, plus ERP systems, mobile apps, websites and billing software."
+    },
+    {
+      "question": "Do you handle both UAE and Indian tax?",
+      "answer": "Yes. In the UAE we cover VAT and corporate tax registration, filing and compliance support. In India we cover GST filing, income tax returns and regulatory compliance."
+    },
+    {
+      "question": "Can you build custom software for my business?",
+      "answer": "Yes. We build tailor-made ERP systems, iOS and Android apps, websites, e-commerce platforms, and billing and invoicing software."
+    },
+    {
+      "question": "Which ready-made products do you offer?",
+      "answer": "Six: Salon Assist, Cheques Payment Dashboard, Office Management Application, HR Management Application, IBILL Telecom App and PollMaster."
+    },
+    {
+      "question": "Where are your offices?",
+      "answer": "In Al Hulaila Industrial Zone, Ras Al Khaimah, UAE, and in Wandoor, Malappuram, Kerala, India. We serve clients across India and the GCC region."
+    },
+    {
+      "question": "How do I get started?",
+      "answer": "Call either office or send us a message on the contact page with a few lines about your business, and our team will get back to you."
+    },
+    {
+      "question": "Do you offer annual maintenance?",
+      "answer": "Yes. We offer yearly maintenance contracts for software, for accounts, or for both together. Charges depend on what you use, so we send a written quote."
+    },
+    {
+      "question": "Do you work with clients outside the UAE and India?",
+      "answer": "We serve businesses across India and the GCC region from our offices in Ras Al Khaimah and Kerala."
+    }
+  ],
+  "contact": {
+    "title": "Two offices, one conversation",
+    "intro": "Tell us what you need. Call either office, or send the form and our team will get back to you.",
+    "thanks": "Thank you. Your message has reached our team.",
+    "offices": [
+      {
+        "country": "UAE",
+        "flag": "ae",
+        "place": "Ras Al Khaimah",
+        "address": "VUPR0266, Compass building, Al Hulaila, AL Hulaila Industrial Zone-FZ, Ras Al Khaimah, United Arab Emirates",
+        "phones": [
+          "+971 565 70 80 76",
+          "+971 561 23 40 02"
+        ]
+      },
+      {
+        "country": "India",
+        "flag": "in",
+        "place": "Wandoor, Kerala",
+        "address": "Ground Floor, 19/739/C, Neelambra Building, Kalikave Road, Wandoor, Malappuram, Kerala, 679328",
+        "phones": [
+          "+91 9995 387 080",
+          "+91 7736 260 333"
+        ]
+      }
+    ],
+    "hours": [
+      "Monday to Friday: 7 am to 5 pm",
+      "Saturday: 9 am to 3 pm"
+    ],
+    "hoursTitle": "Working hours"
+  },
+  "clients": {
+    "title": "Our clients",
+    "text": "Businesses we work with in India and the GCC region.",
+    "logos": [],
+    "fallbackTitle": "Software we build for these industries",
+    "fallback": [
+      "Salons",
+      "Hotels, restaurants and cafés",
+      "Finance teams",
+      "Offices",
+      "Human resources",
+      "Telecom distribution",
+      "Election campaigns"
+    ]
+  },
+  "team": {
+    "title": "Our team",
+    "text": "Accountants and developers who work side by side, from Kerala and Ras Al Khaimah.",
+    "practices": [
+      {
+        "title": "Accounting and finance",
+        "text": "Looks after bookkeeping, audits, UAE and Indian tax, and business advisory.",
+        "link": "/services#accounting",
+        "linkText": "Accounting services"
+      },
+      {
+        "title": "Software and IT",
+        "text": "Designs and builds ERP systems, mobile apps, websites, online stores and billing software.",
+        "link": "/services#software",
+        "linkText": "Software services"
+      }
+    ],
+    "members": []
+  },
+  "amc": {
+    "title": "Annual maintenance charges",
+    "intro": "One yearly contract keeps your systems and records looked after, so small issues never become big ones.",
+    "priceNote": "per year",
+    "quoteLabel": "Price on request",
+    "plans": [
+      {
+        "name": "Software Care",
+        "summary": "For businesses that run on our software, website or app.",
+        "price": "",
+        "featured": false,
+        "includes": [
+          "Bug fixes and updates",
+          "Security checks",
+          "Backups",
+          "Performance checks",
+          "Phone and email support"
+        ]
+      },
+      {
+        "name": "Complete Care",
+        "summary": "Accounts and software looked after together by one team.",
+        "price": "",
+        "featured": true,
+        "includes": [
+          "Everything in Software Care",
+          "Everything in Accounts Care",
+          "One contact person",
+          "Priority response",
+          "Yearly review meeting"
+        ]
+      },
+      {
+        "name": "Accounts Care",
+        "summary": "Year-round support for your books and filings.",
+        "price": "",
+        "featured": false,
+        "includes": [
+          "Regular bookkeeping review",
+          "Filing reminders",
+          "Tax return support",
+          "Year-end preparation",
+          "Phone and email support"
+        ]
+      }
+    ],
+    "coverTitle": "How charges are worked out",
+    "cover": [
+      {
+        "title": "What you use",
+        "text": "The number of systems, users and locations we look after."
+      },
+      {
+        "title": "How often",
+        "text": "Monthly, quarterly or on-demand visits and reviews."
+      },
+      {
+        "title": "How fast",
+        "text": "The response time your business needs when something stops."
+      }
+    ],
+    "closing": "Tell us which systems you use and we will send a written quote."
+  },
+  "blog": {
+    "title": "Notes for growing businesses",
+    "intro": "Practical articles on accounting, tax and business software from the IBILL team.",
+    "empty": "New articles are on the way.",
+    "posts": [
+      {
+        "id": "billing-software-accounting-logic",
+        "title": "Why billing software needs accounting logic",
+        "date": "2026-12-26",
+        "author": "IBILL team",
+        "topic": "Software",
+        "image": "/images/services/billing-software.webp",
+        "summary": "An invoice is more than a printed page. Here is what your billing software should do behind the scenes.",
+        "sections": [
+          {
+            "heading": "",
+            "text": "Most billing problems do not start with the invoice. They start later, when someone has to match payments, prepare a return or explain a difference in the books. Software that only prints invoices leaves all of that work to people."
+          },
+          {
+            "heading": "Every invoice is an accounting entry",
+            "text": "When you raise an invoice, sales go up, the customer owes you money, and tax may become payable. Good billing software records all three at once. If it does not, somebody types the same figures again, and that is where mistakes appear."
+          },
+          {
+            "heading": "Questions to ask before you choose",
+            "text": "Can it handle credit notes and part payments? Does it keep a clear history of changes? Can it show what each customer owes today? Will your accountant be able to use its reports without rebuilding them in a spreadsheet?"
+          },
+          {
+            "heading": "Start with the reports",
+            "text": "A simple way to choose is to work backwards. List the reports you need each month, then check that the software can produce them from daily entries. If it can, the rest usually follows."
+          }
+        ],
+        "seoTitle": "",
+        "seoDescription": ""
+      },
+      {
+        "id": "monthly-bookkeeping-checklist",
+        "title": "A monthly bookkeeping checklist for small businesses",
+        "date": "2026-12-26",
+        "author": "IBILL team",
+        "topic": "Accounting",
+        "image": "/images/services/bookkeeping.webp",
+        "summary": "A short routine that keeps your books ready for tax, a bank or a big decision.",
+        "sections": [
+          {
+            "heading": "",
+            "text": "Books that are updated once a year tell you what went wrong. Books that are updated every month tell you what to do next. This short routine is enough for most small businesses."
+          },
+          {
+            "heading": "Record and match",
+            "text": "Enter all sales and purchase invoices. Match your bank and card statements to the entries. Follow up anything that does not match while people still remember it."
+          },
+          {
+            "heading": "Review who owes what",
+            "text": "List unpaid customer invoices by age and contact the oldest first. Do the same for suppliers so that nothing is paid late or twice."
+          },
+          {
+            "heading": "Check tax and payroll",
+            "text": "Confirm that tax has been applied correctly on sales and purchases, and that salaries, leave and deductions are recorded."
+          },
+          {
+            "heading": "Read the result",
+            "text": "Finish with a profit and loss statement and a balance sheet. Compare them with last month and write down the reason for any large change. That note will save hours at year end."
+          }
+        ],
+        "seoTitle": "",
+        "seoDescription": ""
+      },
+      {
+        "id": "custom-erp-or-ready-made",
+        "title": "Custom ERP or ready-made software?",
+        "date": "2026-12-26",
+        "author": "IBILL team",
+        "topic": "Technology",
+        "image": "/images/services/custom-erp.webp",
+        "summary": "How to decide whether to adapt your business to the software, or the software to your business.",
+        "sections": [
+          {
+            "heading": "",
+            "text": "Ready-made software is quick to start and costs less at first. A custom ERP takes longer but follows the way you already work. Neither is always right."
+          },
+          {
+            "heading": "When ready-made is enough",
+            "text": "If your process is common, your team is small and you can accept the standard reports, start with a ready-made product. You can move later if you outgrow it."
+          },
+          {
+            "heading": "When custom makes sense",
+            "text": "Look at custom software when staff keep side spreadsheets, when the same data is entered in several places, or when approvals happen on paper because the system cannot handle them."
+          },
+          {
+            "heading": "A middle path",
+            "text": "Many businesses keep a standard accounting core and build only the parts that make them different, such as production, bookings or field sales. It limits the cost and keeps the numbers reliable."
+          }
+        ],
+        "seoTitle": "",
+        "seoDescription": ""
+      }
+    ]
+  },
+  "careers": {
+    "title": "Build useful things with us",
+    "intro": "We are accountants and developers working together in Kerala and Ras Al Khaimah.",
+    "whyTitle": "Why work here",
+    "why": [
+      {
+        "title": "Two fields, one team",
+        "text": "Learn how finance and technology work together on real projects."
+      },
+      {
+        "title": "Work across borders",
+        "text": "Our clients are in India and across the GCC region."
+      },
+      {
+        "title": "See your work used",
+        "text": "You build and support products that businesses rely on every day."
+      },
+      {
+        "title": "Honest work",
+        "text": "Integrity and accuracy guide how we treat clients and each other."
+      }
+    ],
+    "rolesTitle": "Open roles",
+    "roles": [],
+    "noRoles": "There are no advertised roles at the moment. We still read every application, so tell us what you do well.",
+    "areasTitle": "Areas we work in",
+    "areas": [
+      "Accounting and bookkeeping",
+      "Tax and compliance",
+      "Audit",
+      "Software development",
+      "Mobile apps",
+      "Design",
+      "Support and training"
+    ],
+    "formTitle": "Send your application",
+    "thanks": "Thank you. We have received your application."
+  },
+  "faqPage": {
+    "title": "Questions and answers",
+    "intro": "What we do, where we work and how to begin."
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "intro": "What we collect on this website, and what we do with it.",
+    "updated": "26 December 2026",
+    "sections": [
+      {
+        "heading": "What we collect",
+        "text": "When you send a message or an application, we receive the details you type: your name, phone number or email, the subject and your message, and any link you add. We also use your network address for a short time to block spam."
+      },
+      {
+        "heading": "How we use it",
+        "text": "We use your details only to answer you, prepare a quote or consider your application. We do not sell them, and we do not use them for advertising."
+      },
+      {
+        "heading": "Cookies and tracking",
+        "text": "This website sets no advertising or tracking cookies. A sign-in cookie is used only for our own staff in the admin area."
+      },
+      {
+        "heading": "Where it is kept",
+        "text": "Messages are stored with our website hosting provider and can be read only by our team."
+      },
+      {
+        "heading": "Your choices",
+        "text": "You can ask us to show, correct or delete the details you sent. Contact us by email or phone and we will help."
+      }
+    ]
+  },
+  "projects": {
+    "title": "Our projects",
+    "intro": "Software built by IBILL, from online ordering to order tracking and reports. Open a project to see what it does.",
+    "resultsTitle": "What we delivered",
+    "items": [
+      {
+        "id": "horecahub",
+        "title": "HorecaHub",
+        "client": "",
+        "category": "E-commerce platform",
+        "year": "",
+        "service": "websites-ecommerce",
+        "image": "/images/products/horecahub.webp",
+        "summary": "E-commerce platform tailored for HORECA businesses with high-demand order management capabilities.",
+        "overview": "HorecaHub gives hotels, restaurants and cafés one place to order supplies online, and gives suppliers a clear view of every order.",
+        "results": [
+          "Online catalogue",
+          "High-volume orders",
+          "Order tracking",
+          "Customer accounts",
+          "Sales reports",
+          "Mobile access"
+        ],
+        "website": "",
+        "seoTitle": "",
+        "seoDescription": ""
+      }
+    ],
+    "mixTitle": "Projects and products"
+  },
+  "testimonials": {
+    "title": "What clients say",
+    "text": "Feedback from the businesses we work with.",
+    "emptyTitle": "Have you worked with IBILL?",
+    "emptyText": "Tell us how it went. With your permission, your words will appear here.",
+    "emptyButton": "Share your feedback",
+    "items": []
+  },
+  "site": {
+    "domain": "",
+    "googleVerification": "",
+    "bingVerification": "",
+    "shareImage": "/images/share.jpg",
+    "favicon": "/images/favicon.png",
+    "lightByDefault": false,
+    "menu": [
+      {
+        "id": "/",
+        "name": "Home",
+        "show": true
+      },
+      {
+        "id": "/about",
+        "name": "About",
+        "show": true
+      },
+      {
+        "id": "/services",
+        "name": "Services",
+        "show": true
+      },
+      {
+        "id": "/products",
+        "name": "Products",
+        "show": true
+      },
+      {
+        "id": "/projects",
+        "name": "Projects",
+        "show": true
+      },
+      {
+        "id": "/maintenance",
+        "name": "Maintenance",
+        "show": true
+      },
+      {
+        "id": "/blog",
+        "name": "Blog",
+        "show": true
+      },
+      {
+        "id": "/clients",
+        "name": "Clients",
+        "show": true
+      },
+      {
+        "id": "/team",
+        "name": "Teams",
+        "show": true
+      },
+      {
+        "id": "/careers",
+        "name": "Careers",
+        "show": true
+      },
+      {
+        "id": "/contact",
+        "name": "Contact",
+        "show": true
+      }
+    ],
+    "sections": [
+      {
+        "id": "about",
+        "name": "About us",
+        "show": true
+      },
+      {
+        "id": "services",
+        "name": "Services",
+        "show": true
+      },
+      {
+        "id": "projects",
+        "name": "Projects",
+        "show": true
+      },
+      {
+        "id": "team",
+        "name": "Team",
+        "show": true
+      },
+      {
+        "id": "testimonials",
+        "name": "Testimonials",
+        "show": true
+      },
+      {
+        "id": "clients",
+        "name": "Client logos",
+        "show": true
+      },
+      {
+        "id": "faq",
+        "name": "Questions",
+        "show": true
+      },
+      {
+        "id": "blog",
+        "name": "Blog",
+        "show": true
+      }
+    ]
+  },
+  "seo": {
+    "home": {
+      "title": "IBILL | Accounting, VAT and Software Company in UAE and India",
+      "description": "IBILL offers bookkeeping, audits, UAE VAT and corporate tax, Indian GST, custom ERP, mobile apps and billing software from Ras Al Khaimah and Kerala."
+    },
+    "about": {
+      "title": "About IBILL | Finance and Technology Consultancy since 2011",
+      "description": "IBILL is a multi-disciplinary firm in Ras Al Khaimah, UAE and Kerala, India that joins professional accounting services with modern IT solutions."
+    },
+    "services": {
+      "title": "Accounting, Tax and Software Services in UAE and India | IBILL",
+      "description": "Bookkeeping, audits, UAE VAT and corporate tax, Indian GST, business advisory, custom ERP, mobile apps, websites and billing software from one firm."
+    },
+    "products": {
+      "title": "Business Software Products for Salons, HR and Offices | IBILL",
+      "description": "Ready-made business software from IBILL: Salon Assist, cheque tracking, office management, HR management, telecom distribution and PollMaster."
+    },
+    "projects": {
+      "title": "Software Projects by IBILL | E-commerce and Business Systems",
+      "description": "See software built by IBILL, including HorecaHub, an online ordering platform for hotels, restaurants and cafés."
+    },
+    "maintenance": {
+      "title": "Annual Maintenance Contracts for Software and Accounts | IBILL",
+      "description": "Yearly support for your systems and records. Compare the IBILL maintenance plans, see how charges are worked out and ask for a written quote."
+    },
+    "blog": {
+      "title": "Accounting, Tax and Business Software Articles | IBILL Blog",
+      "description": "Practical notes from IBILL on bookkeeping, tax and business software for growing companies in the UAE and India."
+    },
+    "clients": {
+      "title": "Clients and Industries | IBILL, India and UAE",
+      "description": "The businesses and industries IBILL works with across India, the UAE and the GCC: hospitality, salons, finance teams, telecom distribution and HR."
+    },
+    "team": {
+      "title": "Our Team | Accountants and Developers at IBILL",
+      "description": "Meet the IBILL team: accountants and software developers working side by side from Kerala, India and Ras Al Khaimah, UAE."
+    },
+    "careers": {
+      "title": "Careers in Accounting and Software | IBILL",
+      "description": "Work with accountants and developers in Kerala and Ras Al Khaimah. See open roles at IBILL or send your application."
+    },
+    "contact": {
+      "title": "Contact IBILL | Offices in Ras Al Khaimah and Wandoor, Kerala",
+      "description": "Call or write to IBILL about accounting, tax or software. Offices in Ras Al Khaimah, UAE and Wandoor, Kerala, India."
+    },
+    "faq": {
+      "title": "Questions and Answers about IBILL Services",
+      "description": "Answers about what IBILL does, UAE and Indian tax, custom software, ready-made products, our offices and how to get started."
+    },
+    "privacy": {
+      "title": "Privacy Policy | IBILL",
+      "description": "What information the IBILL website collects, why we collect it and how we look after it."
+    }
+  },
+  "words": {
+    "Home": "Home",
+    "About": "About",
+    "Services": "Services",
+    "Products": "Products",
+    "Projects": "Projects",
+    "Maintenance": "Maintenance",
+    "Blog": "Blog",
+    "Careers": "Careers",
+    "Contact": "Contact",
+    "FAQ": "FAQ",
+    "Privacy": "Privacy",
+    "About IBILL": "About IBILL",
+    "Our services": "Our services",
+    "Our products": "Our products",
+    "Testimonials": "Testimonials",
+    "Clients": "Clients",
+    "Industries": "Industries",
+    "India and UAE": "India and UAE",
+    "What we stand for": "What we stand for",
+    "Hybrid expertise": "Hybrid expertise",
+    "Key benefits": "Key benefits",
+    "Working with us": "Working with us",
+    "Annual maintenance": "Annual maintenance",
+    "Plans": "Plans",
+    "Charges": "Charges",
+    "Life at IBILL": "Life at IBILL",
+    "Jobs": "Jobs",
+    "Apply": "Apply",
+    "Overview": "Overview",
+    "Accounting": "Accounting",
+    "Software": "Software",
+    "Project": "Project",
+    "Product": "Product",
+    "Type of work": "Type of work",
+    "Client": "Client",
+    "Year": "Year",
+    "Service": "Service",
+    "Website": "Website",
+    "Countries": "Countries",
+    "Know More": "Know More",
+    "Read more": "Read more",
+    "View details": "View details",
+    "View All Services": "View All Services",
+    "See tax services": "See tax services",
+    "All projects": "All projects",
+    "All products": "All products",
+    "All articles": "All articles",
+    "More projects": "More projects",
+    "More products": "More products",
+    "More articles": "More articles",
+    "Talk to our team": "Talk to our team",
+    "Request a demo": "Request a demo",
+    "Request a quote": "Request a quote",
+    "Choose this plan": "Choose this plan",
+    "Discuss your needs": "Discuss your needs",
+    "Start a similar project": "Start a similar project",
+    "Visit website": "Visit website",
+    "Go home": "Go home",
+    "Quick links": "Quick links",
+    "Scroll": "Scroll",
+    "Back to top": "Back to top",
+    "Your name": "Your name",
+    "Phone or email": "Phone or email",
+    "I am interested in": "I am interested in",
+    "Something else": "Something else",
+    "Message": "Message",
+    "Send message": "Send message",
+    "Open in Maps": "Open in Maps",
+    "Role or area": "Role or area",
+    "Link to your CV or portfolio": "Link to your CV or portfolio",
+    "Tell us about your experience": "Tell us about your experience",
+    "Send application": "Send application",
+    "Page not found": "Page not found",
+    "Teams": "Teams",
+    "Meet the team": "Meet the team",
+    "All clients": "All clients",
+    "Who we work with": "Who we work with",
+    "See careers": "See careers",
+    "Connect": "Connect",
+    "More services": "More services"
+  }
+}

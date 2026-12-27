@@ -1,0 +1,13 @@
+{
+  "name": "ibill-business-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website and admin panel for IBILL Software & Consultancy FZ-LLC",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
