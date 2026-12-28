@@ -34,11 +34,13 @@
     "title": "Where Finance Meets Innovation",
     "intro": "IBILL brings professional accounting services and advanced IT solutions together in one firm, for businesses across India and the GCC region.",
     "primaryButton": "Let's Talk",
-    "secondaryButton": "View Our Work",
+    "secondaryButton": "Take the Tour",
     "practiceTitle": "One consultancy for your accounts and your technology",
     "practiceText": "Five accounting services and four software services, from one multi-disciplinary firm established in 2011.",
     "aboutTitle": "Smart Finance. Smart Technology. Smarter Business",
     "aboutText": "We combine deep financial expertise with modern technology to deliver solutions that are practical, compliant, and growth-oriented. Our approach ensures that businesses not only manage their finances effectively but also leverage technology to streamline operations.",
+    "tourTitle": "From Kerala to Ras Al Khaimah",
+    "tourText": "Two headquarters, one team. Scroll to travel the route and see what we do along the way.",
     "productsText": "SaaS and enterprise applications that combine intelligent automation with real-time insights.",
     "wallTitle": "Finance and technology under one roof since",
     "faqTitle": "Ask us anything",
@@ -48,10 +50,55 @@
     "closingButton": "Get Started",
     "amcTitle": "Support that lasts all year",
     "blogTitle": "From our blog",
-    "blogText": "Practical notes on accounting, tax and business software.",
-    "marqueeOne": "Accounting, UAE VAT, Corporate Tax, Indian GST, Audits, Advisory",
-    "marqueeTwo": "Custom ERP, Mobile Apps, Websites, E-commerce, Billing Software"
+    "blogText": "Practical notes on accounting, tax and business software."
   },
+  "tour": [
+    {
+      "place": "Kerala, India",
+      "native": "കേരളം",
+      "lang": "ml",
+      "title": "Indian GST & Income Tax",
+      "text": "Complete GST filing, income tax returns, and regulatory compliance services tailored for Indian businesses.",
+      "linkText": "Indian tax services",
+      "link": "/services/indian-gst-income-tax"
+    },
+    {
+      "place": "The Malabar coast",
+      "native": "മലബാർ",
+      "lang": "ml",
+      "title": "Bookkeeping & Audits",
+      "text": "Accurate recording and reporting of financial transactions, with internal and statutory audits to support them.",
+      "linkText": "Bookkeeping services",
+      "link": "/services/bookkeeping"
+    },
+    {
+      "place": "Among the stars",
+      "native": "بين النجوم",
+      "lang": "ar",
+      "title": "Finance Meets Technology",
+      "text": "IBILL understands the underlying accounting logic required to build truly effective business software.",
+      "linkText": "Why IBILL",
+      "link": "/about#why"
+    },
+    {
+      "place": "The Emirates",
+      "native": "الإمارات",
+      "lang": "ar",
+      "title": "UAE VAT & Corporate Tax",
+      "text": "End-to-end VAT and corporate tax registration, filing, and compliance support aligned with UAE regulations.",
+      "linkText": "UAE tax services",
+      "link": "/services/uae-vat-corporate-tax"
+    },
+    {
+      "place": "Ras Al Khaimah, UAE",
+      "native": "رأس الخيمة",
+      "lang": "ar",
+      "title": "Software & IT Solutions",
+      "text": "Tailor-made ERP systems, mobile apps, websites, e-commerce platforms and billing software.",
+      "linkText": "Explore Software",
+      "link": "/services#software"
+    }
+  ],
   "markets": {
     "title": "At home in India and the UAE",
     "text": "Two tax systems, two headquarters, one consultancy that knows both.",
@@ -989,6 +1036,7 @@
     "About IBILL": "About IBILL",
     "Our services": "Our services",
     "Our products": "Our products",
+    "People": "People",
     "Testimonials": "Testimonials",
     "Clients": "Clients",
     "Industries": "Industries",
@@ -997,6 +1045,7 @@
     "Hybrid expertise": "Hybrid expertise",
     "Key benefits": "Key benefits",
     "Working with us": "Working with us",
+    "The journey": "The journey",
     "Annual maintenance": "Annual maintenance",
     "Plans": "Plans",
     "Charges": "Charges",
@@ -1032,10 +1081,16 @@
     "Discuss your needs": "Discuss your needs",
     "Start a similar project": "Start a similar project",
     "Visit website": "Visit website",
+    "Start a conversation": "Start a conversation",
     "Go home": "Go home",
     "Quick links": "Quick links",
+    "Online": "Online",
     "Scroll": "Scroll",
     "Back to top": "Back to top",
+    "Quick answers": "Quick answers",
+    "Automatic replies about IBILL": "Automatic replies about IBILL",
+    "Hello. Pick a question, or type your own.": "Hello. Pick a question, or type your own.",
+    "Type your own question…": "Type your own question…",
     "Your name": "Your name",
     "Phone or email": "Phone or email",
     "I am interested in": "I am interested in",
@@ -1049,11 +1104,10 @@
     "Send application": "Send application",
     "Page not found": "Page not found",
     "Teams": "Teams",
+    "More": "More",
     "Meet the team": "Meet the team",
     "All clients": "All clients",
     "Who we work with": "Who we work with",
-    "See careers": "See careers",
-    "Connect": "Connect",
-    "More services": "More services"
+    "See careers": "See careers"
   }
 }

@@ -5,6 +5,7 @@ where node >nul 2>nul
 if errorlevel 1 (
   echo Node.js is not installed on this computer.
   echo The website and admin panel need it, version 20 or newer, free, from nodejs.org. It is a one-time install.
+  echo To only look at the website, open index.html in the ibill-offline folder instead.
   pause
   exit /b 1
 )

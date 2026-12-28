@@ -1,2 +1,1 @@
-// Runs before the page is drawn, so the saved theme never flashes.
-(d=>{d.className='js';let t;try{t=localStorage.getItem('theme')}catch{}if(t==='light'||!t&&d.dataset.start){d.dataset.theme='light'}})(document.documentElement);
+(d=>{d.className='js';if(d.dataset)history.scrollRestoration='manual';let t;try{t=localStorage.getItem('theme')}catch{}if(t==='light'||!t&&d.dataset.start){d.dataset.theme='light';document.querySelector('meta[name=theme-color]')?.setAttribute('content','#e9f2fc')}})(document.documentElement);

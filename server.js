@@ -3,7 +3,7 @@ const http = require('http'), fs = require('fs'), path = require('path'), zlib =
 const store = require('./lib/store'), sync = require('./lib/sync'), auth = require('./lib/auth'), pages = require('./lib/pages');
 const { LISTS, prepare, mirror } = require('./lib/lists');
 const PORT = process.env.PORT || 3000;
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8' };
 const SECURITY = {
   'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'referrer-policy': 'strict-origin-when-cross-origin',
   'content-security-policy': "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
@@ -30,6 +30,9 @@ function file(req, res, root, rel, cache) {
   if (!f.startsWith(root + path.sep) || path.basename(f).startsWith('.')) return false;
   let st; try { st = fs.statSync(f); } catch { return false; }
   if (!st.isFile()) return false;
+  if (f.endsWith('world.js') && /\bbr\b/.test(req.headers['accept-encoding'] || '') && fs.existsSync(f + '.br')) { // compressed at build time
+    const b = fs.readFileSync(f + '.br'); res.writeHead(200, { ...SECURITY, 'content-type': TYPES['.js'], 'content-encoding': 'br', vary: 'accept-encoding', 'cache-control': cache || 'no-cache', 'content-length': b.length }); res.end(req.method === 'HEAD' ? undefined : b); return true;
+  }
   send(req, res, 200, fs.readFileSync(f), TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream', cache ? { 'cache-control': cache } : {});
   return true;
 }

@@ -5,9 +5,8 @@
   "description": "Website and admin panel for IBILL Software & Consultancy FZ-LLC",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build:3d": "npx esbuild src/world.js --bundle --minify --format=esm --outfile=public/js/world.js && node -e \"const f='public/js/world.js',s=require('fs');s.writeFileSync(f+'.br',require('zlib').brotliCompressSync(s.readFileSync(f)))\""
   },
-  "engines": {
-    "node": ">=20"
-  }
+  "engines": { "node": ">=20" }
 }

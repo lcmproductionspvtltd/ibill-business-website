@@ -1,15 +1,19 @@
 # IBILL Software & Consultancy FZ-LLC website
 
-Company website in English and Arabic with a dark and a light theme, and an admin panel that controls every page.
-Plain Node.js (20 or newer). No database, no packages to install, nothing loaded from other websites.
+Multi-page site in English and Arabic with a three.js scroll journey through space between India and the UAE, a light and a dark theme, plus an admin panel.
+The site opens in the dark theme. The sun and moon button in the header switches the page sections (space itself is always dark), and the choice is remembered on that device.
+Pages: home, about, services (one page each), products (one page each), projects (shown once the first one is added), maintenance charges, blog, careers, questions, privacy and contact. Arabic pages live under `/ar`.
+Plain Node.js (20 or newer). No database and no packages to install.
 
-Pages: Home, About, Services, Products, Projects, Maintenance, Blog, Clients, Teams, Careers, Contact, plus a page for every
-service, product, project and article, FAQ and privacy. Arabic pages live under `/ar`.
+## Run on your computer, without internet
 
-## Run on your computer
+Double-click `Start website.command` (Mac) or `Start website.bat` (Windows), or run `node server.js`. Everything the
+site uses is in this folder: fonts, pictures, 3D and text. It loads nothing from any other website.
 
-Double-click `Start website.command` (Mac) or `Start website.bat` (Windows), or run `node server.js`.
-Site: http://localhost:3000. Admin: http://localhost:3000/admin
+Open http://localhost:3000 for the site and http://localhost:3000/admin for the admin panel.
+
+To get a copy that opens by double-clicking `index.html`, with nothing installed, run `node tools/offline.js`. It has every
+page and the 3D. The admin panel and the forms are not part of it, because they need the running site.
 
 ## Where things are
 
@@ -20,13 +24,12 @@ Site: http://localhost:3000. Admin: http://localhost:3000/admin
 | `data/enquiries.json` | Messages from the contact and careers forms |
 | `data/admin.json` | Admin username and scrambled password |
 | `images/` | All pictures. Admin uploads go to `images/uploads/` |
-| `lib/views.js` | Page templates |
-| `lib/art.js` | Illustrations on the service pages |
-| `lib/pages.js` | Addresses, search tags and the page frame |
-| `public/css/site.css` | Styles and the 3D scroll animation |
-| `public/js/fx.js` | Hero warp, particle drawings (also on the service cards) and falling stars (no libraries) |
-| `public/js/site.js` | Menu, theme, sliders and forms |
+| `lib/pages.js` | Page templates |
+| `lib/lists.js` | Services, products, projects, clients, team, blog and roles: ids and copying new entries to Arabic |
+| `public/` | Styles, scripts, fonts |
+| `src/world.js` | 3D scene source. After editing it, run `npm i --no-save three@0.188.0 esbuild && npm run build:3d` |
 | `admin/` | Admin panel |
+| `images/poster-*.webp` | Stills of the tour and the nine service scenes, shown while the 3D loads, or on devices without 3D |
 
 ## Keep admin edits on Render
 
@@ -34,10 +37,10 @@ Render's free plan clears saved files on every restart or deploy. Set these envi
 save is also committed to a `site-data` branch, then loaded back on start:
 
 - `GITHUB_TOKEN`: a fine-grained token for this repository with Contents read and write
-- `GITHUB_REPO`: `lcmproductionspvtltd/ibill-business-website`
+- `GITHUB_REPO`: `owner/repository`
 
-Optional: `SITE_URL` (your own domain, for search engines), `ADMIN_PASSWORD` (replaces the saved password),
-`SESSION_SECRET` (keeps admins signed in across restarts).
+Optional: `SITE_URL` is the public address (for example `https://www.example.com`). Set it when you connect your own
+domain, so search engines get the right links. `ADMIN_PASSWORD` replaces the saved password. `SESSION_SECRET` keeps admins signed in across restarts.
 
 ## Forgot the admin password
 

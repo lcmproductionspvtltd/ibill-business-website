@@ -5,6 +5,7 @@ export PATH="$PATH:/usr/local/bin:/opt/homebrew/bin"
 if ! command -v node >/dev/null; then
   echo "Node.js is not installed on this computer."
   echo "The website and admin panel need it (version 20 or newer, free, from nodejs.org). It is a one-time install."
+  echo "To only look at the website, open index.html in the ibill-offline folder instead."
   read -r -p "Press Enter to close."; exit 1
 fi
 export PORT="${PORT:-3000}"
