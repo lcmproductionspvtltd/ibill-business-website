@@ -60,26 +60,30 @@ else requestAnimationFrame(() => setTimeout(begin, isHome ? 380 : 120)); // the 
 const stops = $$('[data-stop]'), ticks = $$('[data-go]'), now = $('[data-now]'), solids = $$('[data-solid]'), tones = $$('[data-tone]'), reads = $$('[data-read]'), route = $('[data-route]'), bar = $('.bar'), up = $('.totop');
 let target = null, at = -1, atEnd = false; // target: place on the tour, or null where only space is in view
 /* ---------- services: a journey of their own, one scene for each service ---------- */
-const svc = calm ? null : $('[data-svc]'), svcCards = $$('.si', svc || undefined), svcDock = $$('.sdock button', svc || undefined), svcSegs = $$('.rail span', svc || undefined), svcNow = $('[data-snow]'); let svcAt = -1;
-let dockAt = [];
-const svcDockEl = $('.sdock', svc || undefined), dockMeasure = () => { dockAt = svcDock.map(t => [t.offsetLeft, t.offsetTop, t.offsetWidth, t.offsetHeight]); };
-let free = null; // the space the 3D scene has to itself: [left middle, top, width, height]
-const room = (vh, small) => free ||= small ? (() => { const card = Math.max(...svcCards.map(c => c.offsetHeight)), top = 72, h = Math.max(120, vh - 76 - card - 14 - top); return [.5, top + h / 2, innerWidth, h]; })() : (() => { const top = 80, h = vh - 22 - (svcDockEl?.offsetHeight || 0) - 6 - top; return [rtl ? .295 : .705, top + h / 2, innerWidth * .56, h]; })();
-if (svc) { const again = () => { dockAt = []; free = null; }; addEventListener('resize', again); document.fonts?.ready.then(again); }
-function depth(q) { // every slide stands somewhere in depth: 0 is right here, 1 is still far away, -1 has flown past
-  svcCards.forEach((c, k) => { const d = clamp(k - q, -1, 1), near = Math.abs(d) < .62; if (c._d === d) return; c._d = d; c.classList.toggle('near', near); if (near) { c.style.setProperty('--d', d.toFixed(4)); c.style.setProperty('--a', Math.abs(d).toFixed(4)); } });
-  if (innerWidth <= 800 || !svcDockEl) return; if (!dockAt.length) dockMeasure(); const p = clamp(q, 0, dockAt.length - 1), a = dockAt[Math.floor(p)], b = dockAt[Math.ceil(p)], t = p - Math.floor(p), m = i => (a[i] + (b[i] - a[i]) * t).toFixed(1) + 'px';
-  svcDockEl.style.setProperty('--px', m(0)); svcDockEl.style.setProperty('--py', m(1)); svcDockEl.style.setProperty('--pw', m(2)); svcDockEl.style.setProperty('--ph', m(3)); svcDock.forEach((t, k) => t.style.setProperty('--w', Math.max(0, 1 - Math.abs(k - p) / 1.6).toFixed(3)));
+const svc = calm ? null : $('[data-svc]'), svcCards = $$('.si', svc || undefined), svcTabs = $$('.stabs button', svc || undefined), svcSegs = $$('.rail span', svc || undefined), svcNow = $('[data-snow]'); let svcAt = -1;
+let free = null; // the window of the card, where the 3D scene plays: [middle across, middle down, width, height]
+const room = (vh, small) => free ||= (() => {
+  const box = $('.slides', svc), left = box.offsetLeft + box.offsetParent.offsetLeft, top = box.offsetTop, w = box.offsetWidth, h = box.offsetHeight;
+  if (small) { const text = Math.max(...svcCards.map(c => c.firstElementChild.offsetHeight)), y = top + 12, set = svc.style.setProperty('--th', text + 'px'), tall = Math.max(120, h - text - 4); return [.5, y + tall / 2, w - 14, tall]; }
+  const wide = w * .5, mid = rtl ? left + w * .26 : left + w * .74; return [mid / innerWidth, top + h / 2, wide, h - 44];
+})();
+if (svc) {
+  const again = () => { free = null; }; addEventListener('resize', again); document.fonts?.ready.then(again);
+  let sx0 = 0, sy0 = 0; const deck = $('.slides', svc); // a sideways swipe turns to the next service
+  deck.addEventListener('touchstart', e => { sx0 = e.touches[0].clientX; sy0 = e.touches[0].clientY; }, { passive: true });
+  deck.addEventListener('touchend', e => { const t = e.changedTouches[0], dx = t.clientX - sx0, dy = t.clientY - sy0; if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.6) svcGo(clamp(svcAt + (dx < 0 ? 1 : -1) * (rtl ? -1 : 1), 0, svcCards.length - 1)); }, { passive: true });
 }
+// every service is one face of a turning prism: 0 faces the reader, 1 is the next face, -1 the last one
+function depth(q) { svcCards.forEach((c, k) => { const d = clamp(k - q, -1.6, 1.6), near = Math.abs(d) < 1.45; if (c._d === d) return; c._d = d; c.classList.toggle('near', near); if (near) { c.style.setProperty('--d', d.toFixed(4)); c.style.setProperty('--a', Math.min(1, Math.abs(d)).toFixed(4)); } }); }
 function services(vh) { // returns how dark the cut between the opening view and the services should be
   const b = svc.getBoundingClientRect(), n = svcCards.length, f = clamp(-b.top / (b.height - vh)) * n, i = Math.min(n - 1, Math.floor(f)), part = clamp(f - i);
   const gate = innerWidth <= 800 ? .14 : .4; svcQ = b.top < vh * gate && b.bottom > vh * .6 ? i + (i < n - 1 ? ease(clamp((part - .4) / .6)) : 0) : null;
   const lead = clamp(b.top / vh), q = lead > 0 ? -lead * .55 : i + (i < n - 1 ? ease(clamp((part - .4) / .6)) : 0);
   const cut = clamp(1.25 - Math.min(Math.abs(b.top - vh * gate), Math.abs(b.bottom - vh * .6)) / (vh * .22)); if (b.top > vh || b.bottom < 0) return cut;
-  depth(q); svc.style.setProperty('--e', lead.toFixed(3)); root.classList.toggle('in-svc', svcQ !== null); svcDock.forEach((t, k) => t.style.setProperty('--f', k < i ? 1 : k === i ? part.toFixed(3) : 0));
+  depth(q); svc.style.setProperty('--e', lead.toFixed(3)); root.classList.toggle('in-svc', svcQ !== null);
   svcSegs.forEach((s, k) => s.style.setProperty('--f', k < i ? 1 : k === i ? part.toFixed(3) : 0));
   const cur = clamp(Math.round(q), 0, n - 1); if (cur === svcAt) return cut; svcAt = cur; svcNow.textContent = String(cur + 1).padStart(2, '0');
-  svcCards.forEach((c, k) => { c.classList.toggle('on', k === cur); c.classList.toggle('past', k < cur); }); svcSegs.forEach((s, k) => k === cur ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current')); svcDock.forEach((t, k) => k === cur ? t.setAttribute('aria-current', 'step') : t.removeAttribute('aria-current')); return cut;
+  svcCards.forEach((c, k) => { c.classList.toggle('on', k === cur); c.classList.toggle('past', k < cur); }); svcSegs.forEach((s, k) => k === cur ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current')); const tab = svcTabs.filter(t => +t.dataset.group <= cur).pop(); svcTabs.forEach(t => t === tab ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')); return cut;
 }
 const svcGo = i => { const b = svc.getBoundingClientRect(); scrollTo({ top: scrollY + b.top + (b.height - innerHeight) * (i + .12) / svcCards.length, behavior: 'smooth' }); };
 if (svc) { svc.classList.add('live'); $$('[data-snav]', svc).forEach(b => b.addEventListener('click', () => svcGo(clamp(svcAt + +b.dataset.snav, 0, svcCards.length - 1)))); $$('[data-sgo]', svc).forEach(t => t.addEventListener('click', () => svcGo(+t.dataset.sgo))); }
