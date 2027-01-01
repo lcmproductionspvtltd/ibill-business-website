@@ -1,17 +1,18 @@
 // IBILL website: plain Node, no packages to install, no database.
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto');
 const store = require('./lib/store'), sync = require('./lib/sync'), auth = require('./lib/auth'), pages = require('./lib/pages');
-const { LISTS, prepare, mirror } = require('./lib/lists');
+const { LISTS, prepare, mirror, complete } = require('./lib/lists');
 const PORT = process.env.PORT || 3000;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8' };
 const SECURITY = {
   'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'referrer-policy': 'strict-origin-when-cross-origin',
-  'content-security-policy': "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+  'content-security-policy': "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs='; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
 };
 // Addresses used by the previous company website
 const MOVED = { '/maintenance-plans': '/maintenance', '/ar/maintenance-plans': '/ar/maintenance', '/services/accounting': '/services#accounting', '/services/it': '/services#software', '/ar/services/accounting': '/ar/services#accounting', '/ar/services/it': '/ar/services#software', '/amc': '/maintenance' };
 const gz = new Map();
 function send(req, res, code, body, type, extra = {}) {
+  if (/^\/(admin|api)/.test(req.url)) extra = { 'x-robots-tag': 'noindex, nofollow', ...extra }; // staff pages stay out of search
   body = Buffer.isBuffer(body) ? body : Buffer.from(body);
   const etag = '"' + crypto.createHash('sha1').update(body).digest('base64url').slice(0, 20) + '"';
   const h = { ...SECURITY, 'content-type': type, 'cache-control': 'no-cache', etag, vary: 'accept-encoding', ...extra };
@@ -85,14 +86,16 @@ async function api(req, res, p) {
     const d = await readJson(req, 2e3);
     if (!auth.check(d.username || '', d.password || '')) return reply(401, { error: 'That username or password is not right.' });
     hits.delete('l' + ip(req));
-    return reply(200, { ok: true }, { 'set-cookie': auth.cookie(req, auth.token(), auth.HOURS * 3600) });
+    return reply(200, { ok: true, first: auth.firstLogin() }, { 'set-cookie': auth.cookie(req, auth.token(), auth.HOURS * 3600) });
   }
   if (!auth.valid(req)) return reply(401, { error: 'Please sign in.' });
   if (p === '/api/logout' && M === 'POST') return reply(200, { ok: true }, { 'set-cookie': auth.cookie(req, '', 0) });
-  if (p === '/api/state' && M === 'GET') return reply(200, { content: store.read('content'), arabic: store.read('content-ar'), enquiries: store.read('enquiries'), images: store.listImages(), sync: sync.status(), envPassword: !!process.env.ADMIN_PASSWORD });
+  if (auth.firstLogin() && p !== '/api/account') return reply(403, { error: 'Choose your own username and password first.', first: true });
+  if (p === '/api/state' && M === 'GET') return reply(200, { username: auth.username(), content: complete(store.read('content')), arabic: complete(store.read('content-ar')), enquiries: store.read('enquiries'), images: store.listImages(), sync: sync.status(), envPassword: !!process.env.ADMIN_PASSWORD });
   if (/^\/api\/content(-ar)?$/.test(p) && M === 'PUT') {
     const name = p.slice(5), d = await readJson(req, 2e6);
     if (d && typeof d === 'object' && !d.projects) d.projects = store.read(name).projects; // backups made before projects existed
+    complete(store.read(name)); complete(d);
     if (!sameShape(store.read(name), d) || !listsOk(d)) return reply(400, { error: 'Something is missing from that content, so nothing was changed.' });
     const problem = prepare(d); if (problem) return reply(400, { error: problem });
     store.write(name, d); await sync.push('data/' + name + '.json');
@@ -120,14 +123,14 @@ async function api(req, res, p) {
     store.write('enquiries', remove ? list.filter(e => e.id !== id) : list.map(e => e.id === id ? { ...e, read: !!read } : e)); sync.push('data/enquiries.json');
     return reply(200, { enquiries: store.read('enquiries') });
   }
-  if (p === '/api/password' && M === 'POST') {
-    const d = await readJson(req);
+  if (p === '/api/account' && M === 'POST') { // change username and password together
+    const d = await readJson(req, 2e3), user = text(d.username, 60), next = String(d.next || ''), first = auth.firstLogin();
     if (process.env.ADMIN_PASSWORD) return reply(400, { error: 'The password is set on the host as ADMIN_PASSWORD. Change it there.' });
     if (limited('p' + ip(req), 8, 9e5)) return reply(429, { error: 'Too many attempts. Wait 15 minutes and try again.' });
-    if (!auth.check(store.read('admin').username, d.current || '')) return reply(400, { error: 'The current password is not right.' });
-    if (String(d.next || '').length < 10) return reply(400, { error: 'Use at least 10 characters.' });
-    auth.setPassword(String(d.next)); await sync.push('data/admin.json');
-    return reply(200, { ok: true }, { 'set-cookie': auth.cookie(req, auth.token(), auth.HOURS * 3600) });
+    if (!first && !auth.check(auth.username(), d.current || '')) return reply(400, { error: 'The current password is not right.' });
+    const wrong = auth.problem(user, next || (first ? '' : String(d.current))); if (wrong) return reply(400, { error: wrong });
+    auth.setLogin(user, next || String(d.current)); await sync.push('data/admin.json');
+    return reply(200, { ok: true, sync: sync.status() }, { 'set-cookie': auth.cookie(req, auth.token(), auth.HOURS * 3600) });
   }
   reply(404, { error: 'Not found.' });
 }
@@ -143,7 +146,10 @@ const server = http.createServer(async (req, res) => {
     if (/^\/admin\/?$/.test(p) && file(req, res, path.join(store.ROOT, 'admin'), 'index.html')) return;
     if (p.startsWith('/admin/') && file(req, res, path.join(store.ROOT, 'admin'), p.slice(7))) return;
     const origin = (req.headers['x-forwarded-proto'] || 'http') + '://' + req.headers.host;
-    if (p === '/robots.txt') return send(req, res, 200, `User-agent: *\nDisallow: /admin\nSitemap: ${process.env.SITE_URL ? process.env.SITE_URL.replace(/\/+$/, '') : origin}/sitemap.xml\n`, TYPES['.txt']);
+    if (p === '/robots.txt') return send(req, res, 200, `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: ${process.env.SITE_URL ? process.env.SITE_URL.replace(/\/+$/, '') : origin}/sitemap.xml\n`, TYPES['.txt']);
+    if (p === '/site.webmanifest') return send(req, res, 200, pages.manifest(store.read('content')), 'application/manifest+json; charset=utf-8', { 'cache-control': 'public, max-age=86400' });
+    if (p === '/feed.xml' || p === '/ar/feed.xml') return send(req, res, 200, pages.feed(p !== '/feed.xml', { en: store.read('content'), ar: store.read('content-ar') }, origin), TYPES['.xml']);
+    if (p === '/llms.txt') return send(req, res, 200, pages.llms(store.read('content'), origin), TYPES['.txt']);
     if (p === '/sitemap.xml') return send(req, res, 200, pages.sitemap(origin, { en: store.read('content'), ar: store.read('content-ar') }), TYPES['.xml']);
     if (p.length > 1 && p.endsWith('/')) { res.writeHead(301, { location: '/' + p.replace(/^[/\\]+|[/\\]+$/g, '') }); return res.end(); }
     const moved = MOVED[p]; if (moved) { res.writeHead(301, { location: moved }); return res.end(); }

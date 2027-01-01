@@ -1,5 +1,4 @@
 {
   "username": "admin",
-  "salt": "0a187eac8bbdeca7cb2767dfa811cfd8",
-  "hash": "f0d4f11f9144608881b197c20a2e7ee2ad6d82b21b9fdc660d1daecad29664d80d88762b0b3b24d1973af9c2bc3b0445750136bbd937615115469c5074ad736a"
+  "first": true
 }

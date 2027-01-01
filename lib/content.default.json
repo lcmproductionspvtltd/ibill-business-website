@@ -30,73 +30,124 @@
     ]
   },
   "home": {
-    "eyebrow": "Accounting and technology consultancy",
-    "title": "Where Finance Meets Innovation",
+    "eyebrow": "Accounting and technology, India and UAE",
+    "title": "Where *Finance* Meets *Innovation.*",
     "intro": "IBILL brings professional accounting services and advanced IT solutions together in one firm, for businesses across India and the GCC region.",
-    "primaryButton": "Let's Talk",
-    "secondaryButton": "Take the Tour",
-    "practiceTitle": "One consultancy for your accounts and your technology",
+    "primaryButton": "Let's talk",
+    "secondaryButton": "Take the tour",
+    "practiceTitle": "One consultancy for your *accounts* and your *technology.*",
     "practiceText": "Five accounting services and four software services, from one multi-disciplinary firm established in 2011.",
-    "aboutTitle": "Smart Finance. Smart Technology. Smarter Business",
-    "aboutText": "We combine deep financial expertise with modern technology to deliver solutions that are practical, compliant, and growth-oriented. Our approach ensures that businesses not only manage their finances effectively but also leverage technology to streamline operations.",
-    "tourTitle": "From Kerala to Ras Al Khaimah",
-    "tourText": "Two headquarters, one team. Scroll to travel the route and see what we do along the way.",
-    "productsText": "SaaS and enterprise applications that combine intelligent automation with real-time insights.",
-    "wallTitle": "Finance and technology under one roof since",
-    "faqTitle": "Ask us anything",
+    "aboutText": "Our approach ensures that businesses not only manage their finances effectively but also leverage technology to streamline operations.",
+    "faqTitle": "Ask us *anything.*",
     "faqText": "Quick answers about what we do and where we work. If yours is not here, we are a call away.",
-    "closingTitle": "Let's Build Smarter",
+    "closingTitle": "Let's build *smarter.*",
     "closingText": "Talk to our team in Ras Al Khaimah or Kerala about your accounts, your software, or both.",
     "closingButton": "Get Started",
     "amcTitle": "Support that lasts all year",
-    "blogTitle": "From our blog",
-    "blogText": "Practical notes on accounting, tax and business software."
+    "blogTitle": "From our *blog.*",
+    "blogText": "Practical notes on accounting, tax and business software.",
+    "badge": "Accounting • Software • Since 2011 • ",
+    "ticker": [
+      "Accounting",
+      "Software",
+      "Tax",
+      "Automation"
+    ],
+    "story": [
+      {
+        "number": "2011",
+        "text": "The year IBILL was established."
+      },
+      {
+        "number": "9",
+        "text": "Accounting and software services in one firm."
+      },
+      {
+        "number": "2",
+        "text": "Headquarters, in the UAE and in India."
+      }
+    ],
+    "cardTitle": "What we look after",
+    "cardWords": [
+      "VAT",
+      "GST",
+      "Audits",
+      "Bookkeeping",
+      "ERP",
+      "Mobile apps",
+      "Billing",
+      "Websites"
+    ],
+    "statement": "We combine deep *financial expertise* with modern *technology* to deliver solutions that are practical, compliant, and growth-oriented.",
+    "pillars": [
+      {
+        "title": "Accounting logic inside",
+        "text": "IBILL understands the underlying accounting logic required to build truly effective business software."
+      },
+      {
+        "title": "Made for real business",
+        "text": "Every digital solution is financially sound, compliant, and optimized for real-world business scenarios."
+      },
+      {
+        "title": "Compliant in both countries",
+        "text": "UAE VAT and corporate tax, Indian GST and income tax, handled by one team."
+      }
+    ],
+    "bandWords": [
+      "Smart Finance",
+      "Smart Technology",
+      "Smarter Business"
+    ],
+    "workTitle": "Software that *runs* the day.",
+    "workText": "SaaS and enterprise applications that combine intelligent automation with real-time insights.",
+    "whyTitle": "Seven reasons to choose *IBILL.*",
+    "whyHint": "Scroll to open the deck"
   },
   "tour": [
-    {
-      "place": "Kerala, India",
-      "native": "കേരളം",
-      "lang": "ml",
-      "title": "Indian GST & Income Tax",
-      "text": "Complete GST filing, income tax returns, and regulatory compliance services tailored for Indian businesses.",
-      "linkText": "Indian tax services",
-      "link": "/services/indian-gst-income-tax"
-    },
-    {
-      "place": "The Malabar coast",
-      "native": "മലബാർ",
-      "lang": "ml",
-      "title": "Bookkeeping & Audits",
-      "text": "Accurate recording and reporting of financial transactions, with internal and statutory audits to support them.",
-      "linkText": "Bookkeeping services",
-      "link": "/services/bookkeeping"
-    },
-    {
-      "place": "Among the stars",
-      "native": "بين النجوم",
-      "lang": "ar",
-      "title": "Finance Meets Technology",
-      "text": "IBILL understands the underlying accounting logic required to build truly effective business software.",
-      "linkText": "Why IBILL",
-      "link": "/about#why"
-    },
     {
       "place": "The Emirates",
       "native": "الإمارات",
       "lang": "ar",
-      "title": "UAE VAT & Corporate Tax",
+      "title": "UAE VAT & *Corporate Tax*",
       "text": "End-to-end VAT and corporate tax registration, filing, and compliance support aligned with UAE regulations.",
       "linkText": "UAE tax services",
       "link": "/services/uae-vat-corporate-tax"
     },
     {
-      "place": "Ras Al Khaimah, UAE",
-      "native": "رأس الخيمة",
+      "place": "The skyline",
+      "native": "أفق المدينة",
       "lang": "ar",
-      "title": "Software & IT Solutions",
-      "text": "Tailor-made ERP systems, mobile apps, websites, e-commerce platforms and billing software.",
-      "linkText": "Explore Software",
-      "link": "/services#software"
+      "title": "Custom ERP & *Automation*",
+      "text": "Tailor-made ERP systems designed to automate operations, improve efficiency, and streamline business workflows.",
+      "linkText": "ERP and automation",
+      "link": "/services/custom-erp"
+    },
+    {
+      "place": "Between two shores",
+      "native": "بين شاطئين",
+      "lang": "ar",
+      "title": "Finance meets *technology*",
+      "text": "Ledgers, reports and code on one route. IBILL understands the accounting logic that effective business software needs.",
+      "linkText": "Why IBILL",
+      "link": "/about#why"
+    },
+    {
+      "place": "Kerala",
+      "native": "കേരളം",
+      "lang": "ml",
+      "title": "Indian GST & *Income Tax*",
+      "text": "Complete GST filing, income tax returns, and regulatory compliance services tailored for Indian businesses.",
+      "linkText": "Indian tax services",
+      "link": "/services/indian-gst-income-tax"
+    },
+    {
+      "place": "One horizon",
+      "native": "أفق واحد",
+      "lang": "ar",
+      "title": "Smart Finance. Smart Technology. *Smarter Business.*",
+      "text": "One team in two countries, for your accounts and your software.",
+      "linkText": "See all services",
+      "link": "/services"
     }
   ],
   "markets": {
@@ -139,7 +190,7 @@
     ]
   },
   "about": {
-    "title": "Finance expertise, built into technology",
+    "title": "Finance expertise, built into *technology.*",
     "intro": "IBILL Software and Consultancy is a multi-disciplinary firm established in 2011, specializing in the integration of professional accounting services and advanced IT solutions.",
     "paragraphs": [
       "With headquarters in Kerala, India, and Ras Al Khaimah, UAE, IBILL serves a diverse client base across India and the GCC region.",
@@ -195,7 +246,7 @@
     ]
   },
   "services": {
-    "title": "Accounts and software under one roof",
+    "title": "Accounts and software *under one roof.*",
     "intro": "Professional accounting services and advanced IT solutions for businesses in India, the UAE and the wider GCC region.",
     "groups": [
       {
@@ -384,7 +435,7 @@
     }
   },
   "products": {
-    "title": "Our Products & Solutions",
+    "title": "Our products and *solutions.*",
     "intro": "IBILL delivers cutting-edge SaaS and enterprise applications tailored for modern business needs. Our solutions combine intelligent automation with real-time insights, empowering organizations across industries to optimize performance, enhance efficiency, and make smarter decisions.",
     "items": [
       {
@@ -527,7 +578,7 @@
     }
   ],
   "contact": {
-    "title": "Two offices, one conversation",
+    "title": "Two offices, *one conversation.*",
     "intro": "Tell us what you need. Call either office, or send the form and our team will get back to you.",
     "thanks": "Thank you. Your message has reached our team.",
     "offices": [
@@ -559,7 +610,7 @@
     "hoursTitle": "Working hours"
   },
   "clients": {
-    "title": "Our clients",
+    "title": "Our *clients.*",
     "text": "Businesses we work with in India and the GCC region.",
     "logos": [],
     "fallbackTitle": "Software we build for these industries",
@@ -574,7 +625,7 @@
     ]
   },
   "team": {
-    "title": "Our team",
+    "title": "Our *team.*",
     "text": "Accountants and developers who work side by side, from Kerala and Ras Al Khaimah.",
     "practices": [
       {
@@ -593,7 +644,7 @@
     "members": []
   },
   "amc": {
-    "title": "Annual maintenance charges",
+    "title": "Annual *maintenance* charges",
     "intro": "One yearly contract keeps your systems and records looked after, so small issues never become big ones.",
     "priceNote": "per year",
     "quoteLabel": "Price on request",
@@ -656,7 +707,7 @@
     "closing": "Tell us which systems you use and we will send a written quote."
   },
   "blog": {
-    "title": "Notes for growing businesses",
+    "title": "Notes for *growing businesses.*",
     "intro": "Practical articles on accounting, tax and business software from the IBILL team.",
     "empty": "New articles are on the way.",
     "posts": [
@@ -754,7 +805,7 @@
     ]
   },
   "careers": {
-    "title": "Build useful things with us",
+    "title": "Build *useful things* with us",
     "intro": "We are accountants and developers working together in Kerala and Ras Al Khaimah.",
     "whyTitle": "Why work here",
     "why": [
@@ -792,11 +843,11 @@
     "thanks": "Thank you. We have received your application."
   },
   "faqPage": {
-    "title": "Questions and answers",
+    "title": "Questions and *answers.*",
     "intro": "What we do, where we work and how to begin."
   },
   "privacy": {
-    "title": "Privacy policy",
+    "title": "Privacy *policy*",
     "intro": "What we collect on this website, and what we do with it.",
     "updated": "26 December 2026",
     "sections": [
@@ -823,7 +874,7 @@
     ]
   },
   "projects": {
-    "title": "Our projects",
+    "title": "Our *projects.*",
     "intro": "Software built by IBILL, from online ordering to order tracking and reports. Open a project to see what it does.",
     "resultsTitle": "What we delivered",
     "items": [
@@ -846,14 +897,15 @@
           "Mobile access"
         ],
         "website": "",
+        "gallery": [],
+        "links": [],
         "seoTitle": "",
         "seoDescription": ""
       }
-    ],
-    "mixTitle": "Projects and products"
+    ]
   },
   "testimonials": {
-    "title": "What clients say",
+    "title": "What clients *say.*",
     "text": "Feedback from the businesses we work with.",
     "emptyTitle": "Have you worked with IBILL?",
     "emptyText": "Tell us how it went. With your permission, your words will appear here.",
@@ -866,7 +918,6 @@
     "bingVerification": "",
     "shareImage": "/images/share.jpg",
     "favicon": "/images/favicon.png",
-    "lightByDefault": false,
     "menu": [
       {
         "id": "/",
@@ -952,7 +1003,7 @@
       },
       {
         "id": "clients",
-        "name": "Client logos",
+        "name": "Client logo slider",
         "show": true
       },
       {
@@ -964,6 +1015,16 @@
         "id": "blog",
         "name": "Blog",
         "show": true
+      },
+      {
+        "id": "process",
+        "name": "How we work (optional)",
+        "show": false
+      },
+      {
+        "id": "why",
+        "name": "Why IBILL cards (optional)",
+        "show": false
       }
     ]
   },
@@ -1063,10 +1124,10 @@
     "Service": "Service",
     "Website": "Website",
     "Countries": "Countries",
-    "Know More": "Know More",
+    "Know More": "More about IBILL",
     "Read more": "Read more",
     "View details": "View details",
-    "View All Services": "View All Services",
+    "View All Services": "All services",
     "See tax services": "See tax services",
     "All projects": "All projects",
     "All products": "All products",
@@ -1108,6 +1169,19 @@
     "Meet the team": "Meet the team",
     "All clients": "All clients",
     "Who we work with": "Who we work with",
-    "See careers": "See careers"
+    "See careers": "See careers",
+    "Menu": "Menu",
+    "Our address": "Our address",
+    "Local time": "Local time",
+    "Email us": "Email us",
+    "Your business next?": "Your business next?",
+    "Drag to explore": "Drag to explore",
+    "UAE": "UAE",
+    "India": "India",
+    "Why IBILL": "Why IBILL",
+    "See all services": "See all services",
+    "Accounting and software": "Accounting and software",
+    "Start a project": "Start a project",
+    "Join the team": "Join the team"
   }
 }
